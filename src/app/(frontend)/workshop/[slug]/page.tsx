@@ -98,7 +98,7 @@ export default async function WorkshopDetailPage({
                 <Eyebrow>Gói trải nghiệm RE:GLASS</Eyebrow>
                 {workshop.tier === 'flower' ? (
                   <span className="rounded-sm bg-brand-amber px-2.5 py-1 text-xs font-bold text-brand-ink uppercase">
-                    Gói chủ lực
+                    Đề xuất
                   </span>
                 ) : null}
               </div>

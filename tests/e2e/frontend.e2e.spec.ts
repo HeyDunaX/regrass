@@ -215,9 +215,10 @@ test('doi-chai FAQ accordion works with keyboard and contact hides unverified in
 
   await page.goto('/lien-he')
   await expect(page.getByText('reglass.workshop@gmail.com').first()).toBeVisible()
+  await expect(page.getByText('0938 967 709').first()).toBeVisible()
   await expect(page.getByText(/80 Đường Nguyễn Gia Trí/).first()).toBeVisible()
   await expect(page.getByText(/08:00 – 21:00/).first()).toBeVisible()
-  // Phone & unverified social channels remain honestly labeled as "Đang cập nhật"
+  // Unverified social channels remain honestly labeled as "Đang cập nhật"
   await expect(page.getByText('Đang cập nhật').first()).toBeVisible()
 })
 

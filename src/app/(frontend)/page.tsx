@@ -121,7 +121,7 @@ const HOME_FAQS: readonly FaqItem[] = [
   {
     question: 'Gói Basic, Flower và Premium khác nhau ở điểm nào?',
     answer:
-      'Gói Basic (79.000đ) tập trung trang trí chai với sơn màu và phụ kiện cơ bản (chưa bao gồm hoa). Gói Flower (119.000đ — gói chủ lực) bổ sung hoa tươi/hoa theo mùa và hướng dẫn cắm hoa. Gói Premium (159.000đ) có vật liệu cao cấp, hoa tươi hoặc hoa khô và hộp quà thành phẩm.',
+      'Gói Basic (79.000đ) tập trung trang trí chai với sơn màu và phụ kiện cơ bản (chưa bao gồm hoa). Gói Flower (119.000đ — gói đề xuất) bổ sung hoa tươi/hoa theo mùa và hướng dẫn cắm hoa. Gói Premium (159.000đ) có vật liệu cao cấp, hoa tươi hoặc hoa khô và hộp quà thành phẩm.',
   },
   {
     question: 'Tôi có thể dùng chính chiếc chai mình mang đến để làm bình hoa không?',

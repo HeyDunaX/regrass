@@ -48,7 +48,7 @@ export function WorkshopCard({
         </Link>
         {isFeatured ? (
           <span className="absolute top-3.5 left-3.5 rounded-sm bg-brand-amber px-2.5 py-1 text-xs font-bold tracking-wide text-brand-ink uppercase">
-            Gói chủ lực
+            Đề xuất
           </span>
         ) : null}
       </div>

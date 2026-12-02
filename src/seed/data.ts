@@ -2,11 +2,12 @@ import { DEFAULT_DISCOUNT_RULES, DEFAULT_WORKSHOP_PRICES } from '@/lib/pricing'
 
 /**
  * Seed data — only values verified by the project owner or approved project documents.
- * NO workshop dates, phone numbers or customer records are seeded.
+ * NO workshop dates or customer records are seeded.
  */
 
 export const seedVerifiedContact = {
   email: 'reglass.workshop@gmail.com',
+  phone: '0938 967 709',
   address: '80 Đường Nguyễn Gia Trí, phường Thạnh Mỹ Tây, TP. Hồ Chí Minh',
   openingHours: '08:00 – 21:00 (theo giờ hành chính đến 21h00)',
   mapUrl:
@@ -34,7 +35,7 @@ export const seedWorkshops = [
     tier: 'flower' as const,
     price: DEFAULT_WORKSHOP_PRICES.flower,
     sortOrder: 2,
-    summary: 'Trang trí chai và cắm hoa tươi / hoa theo mùa — gói chủ lực.',
+    summary: 'Trang trí chai và cắm hoa tươi / hoa theo mùa — gói đề xuất.',
     includedMaterials: [
       'Chai thủy tinh và dụng cụ',
       'Phụ kiện trang trí',

@@ -461,7 +461,7 @@ export function BookingForm({
                     <span className="font-bold text-brand-forest">{w.name}</span>
                     {w.tier === 'flower' ? (
                       <span className="rounded-sm bg-brand-amber px-1.5 py-0.5 text-[11px] font-bold text-brand-ink">
-                        Chủ lực
+                        Đề xuất
                       </span>
                     ) : null}
                   </div>

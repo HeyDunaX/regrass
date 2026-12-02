@@ -142,7 +142,7 @@ export function DiscountCalculator({
                     {w.name}
                     {w.tier === 'flower' ? (
                       <span className="rounded-sm bg-brand-amber px-1.5 py-0.5 text-[10px] font-bold text-brand-ink">
-                        Chủ lực
+                        Đề xuất
                       </span>
                     ) : null}
                   </span>

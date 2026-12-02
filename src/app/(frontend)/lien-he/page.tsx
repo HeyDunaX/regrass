@@ -83,7 +83,10 @@ export default async function ContactPage() {
                 <h2 className="mt-4 text-base font-bold text-brand-forest">Điện thoại / Hotline</h2>
                 <p className="mt-2 text-sm text-brand-ink/90">
                   {verifiedContact?.phone ? (
-                    <a href={`tel:${verifiedContact.phone}`} className="font-semibold underline">
+                    <a
+                      href={`tel:${verifiedContact.phone.replace(/\s+/g, '')}`}
+                      className="font-semibold underline"
+                    >
                       {verifiedContact.phone}
                     </a>
                   ) : (

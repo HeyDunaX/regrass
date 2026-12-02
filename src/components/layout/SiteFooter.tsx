@@ -125,7 +125,10 @@ export function SiteFooter({ nav, settings }: { nav: NavLink[]; settings: Settin
                 <dt className="inline font-semibold text-brand-cream">Điện thoại: </dt>
                 <dd className="inline">
                   {contact?.phone ? (
-                    <a href={`tel:${contact.phone}`} className="text-brand-cream hover:underline">
+                    <a
+                      href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                      className="text-brand-cream hover:underline"
+                    >
                       {contact.phone}
                     </a>
                   ) : (

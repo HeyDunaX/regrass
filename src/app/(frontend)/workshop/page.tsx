@@ -174,7 +174,7 @@ export default async function WorkshopListPage() {
                           <span>{w.name}</span>
                           {w.tier === 'flower' ? (
                             <span className="rounded-sm bg-brand-amber px-2 py-0.5 text-xs font-bold text-brand-ink">
-                              Chủ lực
+                              Đề xuất
                             </span>
                           ) : null}
                         </div>
