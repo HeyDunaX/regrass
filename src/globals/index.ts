@@ -54,7 +54,7 @@ export const SiteSettings: GlobalConfig = {
       type: 'group',
       admin: {
         description:
-          'Chưa có thông tin thật được xác nhận. Để trống — giao diện hiển thị “Đang cập nhật”.',
+          'Thông tin liên hệ chính thức hiển thị ở Footer và trang Liên hệ khi bật “Đã xác minh với chủ dự án”. Trường để trống hiển thị “Đang cập nhật”.',
       },
       fields: [
         { name: 'email', type: 'email' },

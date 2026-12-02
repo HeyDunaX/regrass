@@ -119,7 +119,7 @@ export function SiteFooter({ nav, settings }: { nav: NavLink[]; settings: Settin
             <dl className="mt-4 space-y-2.5 text-sm text-brand-cream/90">
               <div>
                 <dt className="inline font-semibold text-brand-cream">Địa chỉ: </dt>
-                <dd className="inline">{contact?.address ?? 'Đang cập nhật'}</dd>
+                <dd className="inline">{contact?.address || 'Đang cập nhật'}</dd>
               </div>
               <div>
                 <dt className="inline font-semibold text-brand-cream">Điện thoại: </dt>
@@ -150,7 +150,7 @@ export function SiteFooter({ nav, settings }: { nav: NavLink[]; settings: Settin
               </div>
               <div>
                 <dt className="inline font-semibold text-brand-cream">Giờ mở cửa: </dt>
-                <dd className="inline">{contact?.openingHours ?? 'Đang cập nhật'}</dd>
+                <dd className="inline">{contact?.openingHours || 'Đang cập nhật'}</dd>
               </div>
             </dl>
             {social.length > 0 ? (

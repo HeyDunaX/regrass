@@ -1,6 +1,6 @@
 import type { Payload } from 'payload'
 
-import { seedDiscountRules, seedHeaderNav, seedWorkshops } from './data'
+import { seedDiscountRules, seedHeaderNav, seedVerifiedContact, seedWorkshops } from './data'
 
 /**
  * Idempotent seed. Safe to run repeatedly: upserts by natural keys
@@ -66,29 +66,36 @@ export async function seed(payload: Payload, log: (msg: string) => void = consol
   }
 
   const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+  const settingsUpdate: {
+    social?: { platform: 'facebook' | 'instagram'; label: string; url: string; verified: boolean }[]
+    contact?: typeof seedVerifiedContact
+  } = {}
   if (!settings.social?.length) {
+    // Illustrative handles from the brief — explicitly NOT verified accounts.
+    settingsUpdate.social = [
+      {
+        platform: 'facebook',
+        label: 'RE:GLASS Workshop',
+        url: 'https://facebook.com/',
+        verified: false,
+      },
+      {
+        platform: 'instagram',
+        label: '@reglass.workshop',
+        url: 'https://instagram.com/',
+        verified: false,
+      },
+    ]
+  }
+  if (!settings.contact?.verified) {
+    settingsUpdate.contact = seedVerifiedContact
+  }
+  if (Object.keys(settingsUpdate).length > 0) {
     await payload.updateGlobal({
       slug: 'site-settings',
-      data: {
-        // Illustrative handles from the brief — explicitly NOT verified accounts.
-        social: [
-          {
-            platform: 'facebook',
-            label: 'RE:GLASS Workshop',
-            url: 'https://facebook.com/',
-            verified: false,
-          },
-          {
-            platform: 'instagram',
-            label: '@reglass.workshop',
-            url: 'https://instagram.com/',
-            verified: false,
-          },
-        ],
-        contact: { verified: false },
-      },
+      data: settingsUpdate,
     })
-    log('site settings: seeded (unverified placeholder social links)')
+    log('site settings: updated verified contact info')
   }
 
   const email = process.env.SEED_ADMIN_EMAIL

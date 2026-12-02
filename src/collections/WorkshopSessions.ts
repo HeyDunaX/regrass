@@ -123,8 +123,10 @@ export const WorkshopSessions: CollectionConfig = {
       label: 'Địa điểm',
       type: 'text',
       maxLength: 300,
+      defaultValue: '80 Đường Nguyễn Gia Trí, phường Thạnh Mỹ Tây, TP. Hồ Chí Minh',
       admin: {
-        description: 'Chưa có địa chỉ thật được xác nhận. Để trống để hiển thị “Đang cập nhật”.',
+        description:
+          'Địa điểm tổ chức buổi workshop (mặc định là xưởng RE:GLASS). Để trống nếu chưa cố định.',
       },
     },
     { name: 'note', label: 'Ghi chú công khai', type: 'textarea', maxLength: 500 },

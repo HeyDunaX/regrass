@@ -1,9 +1,18 @@
 import { DEFAULT_DISCOUNT_RULES, DEFAULT_WORKSHOP_PRICES } from '@/lib/pricing'
 
 /**
- * Seed data — only values that exist in the approved project documents.
- * NO workshop dates, addresses, phone numbers or customer records are seeded.
+ * Seed data — only values verified by the project owner or approved project documents.
+ * NO workshop dates, phone numbers or customer records are seeded.
  */
+
+export const seedVerifiedContact = {
+  email: 'reglass.workshop@gmail.com',
+  address: '80 Đường Nguyễn Gia Trí, phường Thạnh Mỹ Tây, TP. Hồ Chí Minh',
+  openingHours: '08:00 – 21:00 (theo giờ hành chính đến 21h00)',
+  mapUrl:
+    'https://www.google.com/maps/search/?api=1&query=80+%C4%90%C6%B0%E1%BB%9Dng+Nguy%E1%BB%85n+Gia+Tr%C3%AD%2C+Ph%C6%B0%E1%BB%9Dng+Th%E1%BA%A1nh+M%E1%BB%B9+T%C3%A2y%2C+TP.+H%E1%BB%93+Ch%C3%AD+Minh',
+  verified: true,
+}
 
 export const seedWorkshops = [
   {
