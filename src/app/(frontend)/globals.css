@@ -1,0 +1,290 @@
+/*
+ * RE:GLASS — frontend design tokens (Tailwind CSS v4 + shadcn/ui).
+ * Source of truth: docs/REGLASS_DESIGN_SYSTEM.md. The five brand HEX values are LOCKED.
+ * Scoped to the (frontend) route group — the Payload Admin has its own root layout and CSS.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Tailwind only scans the app sources (not reference repos outside the project). */
+@source '../../';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ---- Brand palette (LOCKED — do not change) ---------------------------- */
+  --brand-forest: #203d2b;
+  --brand-olive: #cbd5a5;
+  --brand-cream: #f5f1e8;
+  --brand-amber: #c18b4d;
+  --brand-ink: #20201e;
+
+  /* ---- Semantic site tokens ---------------------------------------------- */
+  --site-bg: var(--brand-cream);
+  --site-fg: var(--brand-ink);
+  --site-primary: var(--brand-forest); /* CTA bg, headings, links — 10.56:1 on cream */
+  --site-primary-fg: var(--brand-cream);
+  --site-secondary: var(--brand-olive); /* surfaces only; never text on cream (1.37:1) */
+  --site-secondary-fg: var(--brand-forest); /* 7.71:1 on olive */
+  --site-accent: var(--brand-amber); /* accent surfaces/icons; never small text on cream (2.64:1) */
+  --site-accent-fg: var(--brand-ink); /* 5.49:1 on amber */
+  --site-muted: color-mix(in oklab, var(--brand-olive) 30%, var(--brand-cream));
+  --site-muted-fg: color-mix(
+    in oklab,
+    var(--brand-ink) 78%,
+    var(--brand-cream)
+  ); /* ≥ 4.5:1 on cream */
+  --site-border: color-mix(in oklab, var(--brand-ink) 22%, var(--brand-cream));
+  --site-focus: var(--brand-forest);
+  --site-focus-on-dark: var(--brand-amber);
+
+  /* Feedback colours (separate tokens; NOT part of the brand palette) */
+  --feedback-error: #a1261b; /* 6.3:1 on cream */
+  --feedback-success: #1f5f35;
+  --feedback-warning: #7a4b00;
+  --feedback-info: #1d4a6b;
+
+  /* ---- Radius ----------------------------------------------------------- */
+  --radius-control: 0.375rem;
+  --radius-card: 0.5rem;
+  --radius: var(--radius-card);
+
+  /* ---- Spacing ---------------------------------------------------------- */
+  --space-gutter: clamp(1rem, 3vw, 4rem);
+  --space-section: clamp(3rem, 7vw, 7rem);
+  --space-stack-sm: 0.75rem;
+  --space-stack-md: 1.5rem;
+  --space-stack-lg: clamp(2rem, 4vw, 3.5rem);
+
+  /* ---- Containers ------------------------------------------------------- */
+  --container-prose: 68ch;
+  --container-content: 75rem; /* 1200px */
+  --container-wide: 90rem; /* 1440px */
+
+  /* ---- Fluid type scale (docs §3) --------------------------------------- */
+  --text-display: clamp(2.5rem, 1.3rem + 5vw, 6rem);
+  --text-h1: clamp(2rem, 1.35rem + 3vw, 4.5rem);
+  --text-h2: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  --text-h3: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Sticky header height used for scroll-margin on anchors */
+  --header-height: 4.5rem;
+
+  /* ---- shadcn/ui variable mapping --------------------------------------- */
+  --background: var(--site-bg);
+  --foreground: var(--site-fg);
+  --card: color-mix(in oklab, white 55%, var(--brand-cream));
+  --card-foreground: var(--site-fg);
+  --popover: var(--brand-cream);
+  --popover-foreground: var(--site-fg);
+  --primary: var(--site-primary);
+  --primary-foreground: var(--site-primary-fg);
+  --secondary: var(--site-secondary);
+  --secondary-foreground: var(--site-secondary-fg);
+  --muted: var(--site-muted);
+  --muted-foreground: var(--site-muted-fg);
+  --accent: var(--site-accent);
+  --accent-foreground: var(--site-accent-fg);
+  --destructive: var(--feedback-error);
+  --border: var(--site-border);
+  --input: color-mix(
+    in oklab,
+    var(--brand-ink) 45%,
+    var(--brand-cream)
+  ); /* ≥ 3:1 control boundary */
+  --ring: var(--site-focus);
+}
+
+@theme inline {
+  --color-brand-forest: var(--brand-forest);
+  --color-brand-olive: var(--brand-olive);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--feedback-success);
+  --color-warning: var(--feedback-warning);
+  --color-info: var(--feedback-info);
+
+  --font-sans: var(--font-be-vietnam), Arial, system-ui, sans-serif;
+  --font-display: var(--font-be-vietnam), Arial, system-ui, sans-serif;
+  --font-editorial: var(--font-playfair), Georgia, serif;
+
+  --text-display: var(--text-display);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.025em;
+  --text-h1: var(--text-h1);
+  --text-h1--line-height: 1.18;
+  --text-h2: var(--text-h2);
+  --text-h2--line-height: 1.22;
+  --text-h3: var(--text-h3);
+  --text-h3--line-height: 1.35;
+  --text-lead: var(--text-lead);
+  --text-lead--line-height: 1.6;
+
+  --radius-sm: calc(var(--radius-control) - 2px);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-card);
+  --radius-xl: calc(var(--radius-card) + 4px);
+
+  --container-prose: var(--container-prose);
+  --container-content: var(--container-content);
+  --container-wide: var(--container-wide);
+
+  /* Extra breakpoint (docs §4) — Tailwind defaults: sm 640, md 768, lg 1024, xl 1280, 2xl 1536 */
+  --breakpoint-xs: 30rem; /* 480px */
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern' 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--brand-forest);
+    font-family: var(--font-display);
+    text-wrap: balance;
+    overflow-wrap: break-word; /* Vietnamese words must never be clipped */
+  }
+  h1 {
+    font-size: var(--text-h1);
+    line-height: 1.18;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.22;
+    font-weight: 800;
+  }
+  h3 {
+    font-size: var(--text-h3);
+    line-height: 1.35;
+    font-weight: 700;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--brand-forest);
+    text-underline-offset: 0.2em;
+  }
+
+  /* Dark-surface base defaults live in @layer base so any @layer utilities text-* class wins cleanly. */
+  [data-surface='dark'] h1,
+  [data-surface='dark'] h2,
+  [data-surface='dark'] h3,
+  [data-surface='dark'] h4,
+  [data-surface='dark'] a {
+    color: var(--brand-cream);
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Inputs ≥ 16px to avoid iOS focus zoom. */
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+
+  /* Visible focus everywhere (WCAG 2.4.7 / 2.4.11). */
+  :focus-visible {
+    outline: 3px solid var(--site-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible,
+  [data-surface='dark'] :focus-visible {
+    outline-color: var(--site-focus-on-dark);
+  }
+
+  .tabular-nums,
+  [data-price] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility container-content {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+@utility container-wide {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+@utility section-y {
+  padding-block: var(--space-section);
+}
+@utility eyebrow {
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

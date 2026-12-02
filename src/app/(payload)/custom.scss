@@ -1,0 +1,193 @@
+/*
+ * RE:GLASS — Scoped Payload Admin theming & operational KPI dashboard styles.
+ * Prioritizes legibility, information density, mobile usability, and native
+ * Payload accessibility across both light and dark admin themes.
+ */
+
+:root {
+  --rg-forest: #203d2b;
+  --rg-olive: #cbd5a5;
+  --rg-cream: #f5f1e8;
+  --rg-amber: #c18b4d;
+  --rg-ink: #20201e;
+}
+
+.rg-admin-logo {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  line-height: 1.1;
+}
+
+.rg-admin-logo__mark {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--theme-text);
+}
+
+.rg-admin-logo__colon {
+  color: var(--rg-amber);
+}
+
+.rg-admin-logo__sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-600);
+}
+
+.rg-admin-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  background: var(--rg-forest);
+  color: var(--rg-cream);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.rg-kpi-section {
+  margin-bottom: calc(var(--base) * 1.5);
+  padding: calc(var(--base) * 1.1);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 6px;
+  background: var(--theme-elevation-50);
+}
+
+.rg-kpi-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.rg-kpi-eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-600);
+}
+
+.rg-kpi-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--theme-text);
+}
+
+.rg-kpi-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rg-kpi-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 4px;
+  border: 1px solid var(--theme-elevation-250);
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rg-kpi-link:hover {
+  border-color: var(--rg-forest);
+}
+
+.rg-kpi-link--primary {
+  background: var(--rg-forest);
+  border-color: var(--rg-forest);
+  color: var(--rg-cream);
+}
+
+.rg-kpi-link--primary:hover {
+  opacity: 0.92;
+}
+
+.rg-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 560px) {
+  .rg-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .rg-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1360px) {
+  .rg-kpi-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.rg-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.95rem 1rem;
+  border-radius: 5px;
+  border: 1px solid var(--theme-elevation-150);
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+
+.rg-kpi-card:hover {
+  border-color: var(--rg-forest);
+}
+
+.rg-kpi-card--accent {
+  border-left: 4px solid var(--rg-amber);
+}
+
+.rg-kpi-card__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.rg-kpi-card__value {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-text);
+}
+
+.rg-kpi-card__hint {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--theme-elevation-600);
+}
+
+/* Keep wide admin tables scrollable inside their wrapper rather than overflowing mobile viewports */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}

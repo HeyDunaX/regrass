@@ -1,0 +1,16 @@
+node_modules
+.next
+data
+media
+public/images
+playwright-report
+test-results
+package-lock.json
+src/payload-types.ts
+src/migrations
+src/app/(payload)/admin/importMap.js
+src/components/ui
+.claude
+.agents
+docs
+*.md
