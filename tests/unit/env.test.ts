@@ -46,6 +46,17 @@ describe('environment validation', () => {
     ).rejects.toThrow(/PAYLOAD_DB_PUSH/)
   })
 
+  it('accepts Turso Marketplace env var aliases (TURSO_DATABASE_URL / TURSO_AUTH_TOKEN)', async () => {
+    const env = await load({
+      TURSO_DATABASE_URL: 'libsql://reglass-prod-org.turso.io',
+      TURSO_AUTH_TOKEN: 'dummy-turso-token',
+      PAYLOAD_SECRET: 'x'.repeat(40),
+      NODE_ENV: 'production',
+    })
+    expect(env.DATABASE_URL).toBe('libsql://reglass-prod-org.turso.io')
+    expect(env.DATABASE_AUTH_TOKEN).toBe('dummy-turso-token')
+  })
+
   it('never prints secret values in errors', async () => {
     const secret = 'super-secret-token-value'
     await expect(

@@ -8,7 +8,7 @@ import { seedDiscountRules, seedHeaderNav, seedWorkshops } from './data'
  * Refuses to run against a remote database unless SEED_ALLOW_REMOTE=true.
  */
 export async function seed(payload: Payload, log: (msg: string) => void = console.log) {
-  const url = process.env.DATABASE_URL ?? ''
+  const url = process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL || ''
   if (!url.startsWith('file:') && process.env.SEED_ALLOW_REMOTE !== 'true') {
     throw new Error(
       'Refusing to seed a remote database. Set SEED_ALLOW_REMOTE=true to override deliberately.',

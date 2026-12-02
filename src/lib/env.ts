@@ -87,7 +87,12 @@ let cached: ServerEnv | undefined
 
 export function getServerEnv(): ServerEnv {
   if (cached) return cached
-  const parsed = serverEnvSchema.safeParse(process.env)
+  const rawEnv = {
+    ...process.env,
+    DATABASE_URL: process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL,
+    DATABASE_AUTH_TOKEN: process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN,
+  }
+  const parsed = serverEnvSchema.safeParse(rawEnv)
   if (!parsed.success) {
     // Print variable NAMES and messages only — never values.
     const details = parsed.error.issues
