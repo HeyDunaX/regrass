@@ -115,3 +115,28 @@ export async function listUpcomingSessions(payload: Payload, workshopId: number)
   })
   return result.docs.map((d) => toAvailability(d as never))
 }
+
+/**
+ * Fetches all upcoming open/closed sessions across every workshop in a single query
+ * and groups them by workshop ID (avoids N+1 queries on listing, detail & booking pages).
+ */
+export async function listAllUpcomingSessions(
+  payload: Payload,
+): Promise<Record<number, SessionAvailability[]>> {
+  const result = await payload.find({
+    collection: 'workshop-sessions',
+    where: {
+      and: [{ startsAt: { greater_than: nowIso() } }, { status: { in: ['open', 'closed'] } }],
+    },
+    sort: 'startsAt',
+    limit: 200,
+    depth: 0,
+    overrideAccess: false, // public visitor
+  })
+  const grouped: Record<number, SessionAvailability[]> = {}
+  for (const doc of result.docs) {
+    const avail = toAvailability(doc as never)
+    ;(grouped[avail.workshop] ??= []).push(avail)
+  }
+  return grouped
+}

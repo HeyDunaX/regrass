@@ -28,7 +28,7 @@ import { getActiveWorkshops, getPublicDiscountRules } from '@/lib/cms'
 import { IMAGE_ASSETS, resolveMedia } from '@/lib/media'
 import { DEFAULT_WORKSHOP_PRICES } from '@/lib/pricing'
 
-export const revalidate = 300
+export const revalidate = 600
 
 export const metadata: Metadata = {
   title: 'Đổi chai nhận ưu đãi',
@@ -136,16 +136,11 @@ const DOI_CHAI_FAQS: readonly FaqItem[] = [
   {
     question: 'Có thể gửi chai trước ngày tham gia workshop không?',
     answer:
-      'Vui lòng liên hệ đơn vị tổ chức để cập nhật lịch và địa điểm tiếp nhận cụ thể khi thông tin địa điểm chính thức được mở.',
+      'Bạn có thể liên hệ hotline 0938 967 709 hoặc email reglass.workshop@gmail.com để hẹn trước thời gian gửi chai tại xưởng (80 Đường Nguyễn Gia Trí, phường Thạnh Mỹ Tây, TP. Hồ Chí Minh, mở cửa 08:00 – 21:00).',
   },
 ]
 
-export default async function DoiChaiPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ goi?: string }>
-}) {
-  const { goi } = await searchParams
+export default async function DoiChaiPage() {
   const [workshops, discountRules] = await Promise.all([
     getActiveWorkshops(),
     getPublicDiscountRules(),
@@ -551,11 +546,7 @@ export default async function DoiChaiPage({
           </div>
 
           <div className="mt-8">
-            <DiscountCalculator
-              workshops={calcWorkshops}
-              rules={discountRules}
-              initialWorkshopSlug={goi}
-            />
+            <DiscountCalculator workshops={calcWorkshops} rules={discountRules} />
           </div>
         </Container>
       </Section>

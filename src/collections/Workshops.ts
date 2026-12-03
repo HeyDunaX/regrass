@@ -3,6 +3,9 @@ import type { CollectionConfig } from 'payload'
 import { managersOnly, publicWhere, superAdminOnly } from '@/access/roles'
 import { seoField, slugField, vndPriceField } from '@/fields/seo'
 import { auditHooks } from '@/hooks/audit'
+import { CMS_CACHE_TAGS, safeRevalidateTag } from '@/lib/cache'
+
+const workshopAudit = auditHooks('workshops')
 
 export const Workshops: CollectionConfig = {
   slug: 'workshops',
@@ -18,7 +21,21 @@ export const Workshops: CollectionConfig = {
     update: managersOnly,
     delete: superAdminOnly,
   },
-  hooks: { ...auditHooks('workshops') },
+  hooks: {
+    afterChange: [
+      ...workshopAudit.afterChange,
+      ({ doc }) => {
+        safeRevalidateTag(CMS_CACHE_TAGS.workshops)
+        return doc
+      },
+    ],
+    afterDelete: [
+      ...workshopAudit.afterDelete,
+      () => {
+        safeRevalidateTag(CMS_CACHE_TAGS.workshops)
+      },
+    ],
+  },
   fields: [
     { name: 'name', label: 'Tên gói', type: 'text', required: true, maxLength: 120 },
     slugField('name'),

@@ -22,11 +22,11 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { WorkshopCard } from '@/components/workshop/WorkshopCard'
-import { getActiveWorkshops, getSessionsMap } from '@/lib/cms'
+import { getActiveWorkshops, getAllUpcomingSessionsMap } from '@/lib/cms'
 import { formatSessionDate, formatSessionTimeRange } from '@/lib/date'
 import { IMAGE_ASSETS, resolveMedia } from '@/lib/media'
 
-export const revalidate = 120
+export const revalidate = 180
 
 export const metadata: Metadata = {
   title: 'Workshop trang trí chai & cắm hoa',
@@ -42,8 +42,10 @@ export const metadata: Metadata = {
 }
 
 export default async function WorkshopListPage() {
-  const workshops = await getActiveWorkshops()
-  const sessionsMap = await getSessionsMap(workshops.map((w) => w.id))
+  const [workshops, sessionsMap] = await Promise.all([
+    getActiveWorkshops(),
+    getAllUpcomingSessionsMap(),
+  ])
   const workshopById = new Map(workshops.map((w) => [w.id, w]))
 
   const allUpcomingSessions = Object.values(sessionsMap)

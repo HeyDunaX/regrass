@@ -11,9 +11,9 @@ import { WorkshopCard } from '@/components/workshop/WorkshopCard'
 import {
   getActiveProducts,
   getActiveWorkshops,
+  getAllUpcomingSessionsMap,
   getHomepageGlobal,
   getPublicDiscountRules,
-  getSessionsMap,
 } from '@/lib/cms'
 import { IMAGE_ASSETS, PRODUCT_CATEGORY_FALLBACK_ASSETS, resolveMedia } from '@/lib/media'
 
@@ -138,13 +138,13 @@ const CATEGORY_LABELS: Record<string, string> = {
 }
 
 export default async function HomePage() {
-  const [workshops, products, homepage, discountRules] = await Promise.all([
+  const [workshops, products, homepage, discountRules, sessionsMap] = await Promise.all([
     getActiveWorkshops(),
     getActiveProducts(),
     getHomepageGlobal(),
     getPublicDiscountRules(),
+    getAllUpcomingSessionsMap(),
   ])
-  const sessionsMap = await getSessionsMap(workshops.map((w) => w.id))
 
   const heroDesktop = resolveMedia(homepage?.hero?.media, 'home-hero-bottles-bouquet', 'hero')
   const heroMobile = resolveMedia(
@@ -430,7 +430,7 @@ export default async function HomePage() {
               <p className="mt-4 text-xs leading-relaxed text-brand-cream/75">
                 Từ 5 chai trở lên đều giảm tối đa 30.000đ trên một lượt đăng ký (không nhân theo số
                 chai và không đổi lấy tiền mặt). Ưu đãi chỉ được xác nhận sau khi nhân viên kiểm tra
-                chai trực tế.
+                chai thực tế.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">

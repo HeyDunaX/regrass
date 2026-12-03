@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { getPublishedPageBySlug } from '@/lib/cms'
 import { IMAGE_ASSETS, resolveMedia } from '@/lib/media'
 
-export const revalidate = 300
+export const revalidate = 600
 
 export const metadata: Metadata = {
   title: 'Giới thiệu RE:GLASS',

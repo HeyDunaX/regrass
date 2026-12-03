@@ -3,6 +3,9 @@ import type { CollectionConfig } from 'payload'
 import { contentTeamOnly, publicWhere, superAdminOnly } from '@/access/roles'
 import { seoField, slugField, vndPriceField } from '@/fields/seo'
 import { auditHooks } from '@/hooks/audit'
+import { CMS_CACHE_TAGS, safeRevalidateTag } from '@/lib/cache'
+
+const productAudit = auditHooks('products')
 
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -18,7 +21,21 @@ export const Products: CollectionConfig = {
     update: contentTeamOnly,
     delete: superAdminOnly,
   },
-  hooks: { ...auditHooks('products') },
+  hooks: {
+    afterChange: [
+      ...productAudit.afterChange,
+      ({ doc }) => {
+        safeRevalidateTag(CMS_CACHE_TAGS.products)
+        return doc
+      },
+    ],
+    afterDelete: [
+      ...productAudit.afterDelete,
+      () => {
+        safeRevalidateTag(CMS_CACHE_TAGS.products)
+      },
+    ],
+  },
   fields: [
     { name: 'name', label: 'Tên sản phẩm', type: 'text', required: true, maxLength: 160 },
     slugField('name'),

@@ -1,24 +1,13 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
-import { useSyncExternalStore, type ReactNode } from 'react'
-
-const subscribe = () => () => {}
-/** false during SSR + hydration, true afterwards — without setState-in-effect. */
-const useHydrated = () =>
-  useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  )
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 /**
- * Subtle fade/translate on scroll, for BELOW-THE-FOLD content only.
+ * Lightweight scroll reveal with zero external animation runtime (~40KB saved vs motion/react).
  *
- * - Server HTML renders the content fully visible (no `opacity: 0` in SSR),
- *   so nothing disappears if JavaScript fails or is slow.
- * - Animation is attached only after hydration.
- * - prefers-reduced-motion users get no motion at all.
+ * - Server HTML renders fully visible (`opacity-100`) so content never hides before JS loads.
+ * - Uses native IntersectionObserver + GPU-composited opacity/transform transition.
+ * - Respects `prefers-reduced-motion: reduce`.
  */
 export function Reveal({
   children,
@@ -29,19 +18,50 @@ export function Reveal({
   delay?: number
   className?: string
 }) {
-  const reduce = useReducedMotion()
-  const hydrated = useHydrated()
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(true)
 
-  if (!hydrated || reduce) return <div className={className}>{children}</div>
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof window === 'undefined') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const rect = el.getBoundingClientRect()
+    if (rect.top <= window.innerHeight * 0.95) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.05 },
+    )
+
+    // Schedule initial hidden state via rAF (not synchronous in effect) to start smooth reveal
+    const rafId = window.requestAnimationFrame(() => setVisible(false))
+    observer.observe(el)
+
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      observer.disconnect()
+    }
+  }, [])
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0.92, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.4, ease: 'easeOut', delay }}
+    <div
+      ref={ref}
+      style={delay > 0 ? { transitionDelay: `${Math.round(delay * 1000)}ms` } : undefined}
+      className={[
+        'transition-[opacity,transform] duration-400 ease-out will-change-[opacity,transform]',
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-90',
+        className ?? '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }

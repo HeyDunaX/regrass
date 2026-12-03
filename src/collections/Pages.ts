@@ -3,6 +3,9 @@ import type { Block, CollectionConfig } from 'payload'
 import { contentTeamOnly, publishedOrStaff, superAdminOnly } from '@/access/roles'
 import { seoField, slugField } from '@/fields/seo'
 import { auditHooks } from '@/hooks/audit'
+import { CMS_CACHE_TAGS, safeRevalidateTag } from '@/lib/cache'
+
+const pageAudit = auditHooks('pages')
 
 const linkFields = [
   { name: 'label', label: 'Nhãn', type: 'text' as const, required: true, maxLength: 60 },
@@ -89,7 +92,21 @@ export const Pages: CollectionConfig = {
     update: contentTeamOnly,
     delete: superAdminOnly,
   },
-  hooks: { ...auditHooks('pages') },
+  hooks: {
+    afterChange: [
+      ...pageAudit.afterChange,
+      ({ doc }) => {
+        safeRevalidateTag(CMS_CACHE_TAGS.pages)
+        return doc
+      },
+    ],
+    afterDelete: [
+      ...pageAudit.afterDelete,
+      () => {
+        safeRevalidateTag(CMS_CACHE_TAGS.pages)
+      },
+    ],
+  },
   fields: [
     { name: 'title', label: 'Tiêu đề', type: 'text', required: true, maxLength: 160 },
     slugField('title'),

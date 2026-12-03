@@ -2,7 +2,8 @@
 
 import { AlertCircle, ArrowRight, Calculator, Info } from 'lucide-react'
 import Link from 'next/link'
-import { useMemo, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { Suspense, useMemo, useState } from 'react'
 
 import { Price } from '@/components/layout/primitives'
 import { Button } from '@/components/ui/button'
@@ -23,15 +24,17 @@ export type CalculatorWorkshop = {
   price: number
 }
 
-export function DiscountCalculator({
-  workshops,
-  rules = DEFAULT_DISCOUNT_RULES,
-  initialWorkshopSlug,
-}: {
+type DiscountCalculatorProps = {
   workshops: CalculatorWorkshop[]
   rules?: readonly DiscountRule[]
   initialWorkshopSlug?: string
-}) {
+}
+
+function DiscountCalculatorInner({
+  workshops,
+  rules = DEFAULT_DISCOUNT_RULES,
+  initialWorkshopSlug,
+}: DiscountCalculatorProps) {
   const defaultPkg =
     workshops.find((w) => w.slug === initialWorkshopSlug) ??
     workshops.find((w) => w.tier === 'flower') ??
@@ -373,5 +376,19 @@ export function DiscountCalculator({
         </div>
       </div>
     </div>
+  )
+}
+
+function DiscountCalculatorWithParams(props: DiscountCalculatorProps) {
+  const searchParams = useSearchParams()
+  const goi = searchParams.get('goi') ?? props.initialWorkshopSlug
+  return <DiscountCalculatorInner {...props} key={goi ?? 'default'} initialWorkshopSlug={goi} />
+}
+
+export function DiscountCalculator(props: DiscountCalculatorProps) {
+  return (
+    <Suspense fallback={<DiscountCalculatorInner {...props} />}>
+      <DiscountCalculatorWithParams {...props} />
+    </Suspense>
   )
 }

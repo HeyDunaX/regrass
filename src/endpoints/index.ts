@@ -126,7 +126,11 @@ const listWorkshops: Endpoint = {
         seo: true,
       },
     })
-    return ok(res.docs)
+    return ok(res.docs, {
+      headers: {
+        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600',
+      },
+    })
   }),
 }
 
@@ -148,11 +152,18 @@ const quote: Endpoint = {
     const rl = limited(req, 'publicRead')
     if (rl) return rl
     const input = quoteSchema.parse(await readJson(req))
-    const workshop = await req.payload
-      .findByID({ collection: 'workshops', id: input.workshopId, depth: 0, overrideAccess: false })
-      .catch(() => null)
+    const [workshop, { rules }] = await Promise.all([
+      req.payload
+        .findByID({
+          collection: 'workshops',
+          id: input.workshopId,
+          depth: 0,
+          overrideAccess: false,
+        })
+        .catch(() => null),
+      getActiveDiscountRules(req.payload),
+    ])
     if (!workshop) throw new ServiceError('NOT_FOUND', 'Không tìm thấy gói workshop')
-    const { rules } = await getActiveDiscountRules(req.payload)
     const q = estimateQuote({
       unitPrice: workshop.price,
       participants: input.participants,

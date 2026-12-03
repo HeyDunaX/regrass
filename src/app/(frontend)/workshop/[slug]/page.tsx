@@ -9,17 +9,17 @@ import { RichText } from '@/components/editorial/RichText'
 import { Container, Eyebrow, Grid, Price, Section } from '@/components/layout/primitives'
 import { Button } from '@/components/ui/button'
 import { WorkshopCard } from '@/components/workshop/WorkshopCard'
-import {
-  getActiveWorkshops,
-  getSessionsMap,
-  getUpcomingSessionsByWorkshop,
-  getWorkshopBySlug,
-} from '@/lib/cms'
+import { getActiveWorkshops, getAllUpcomingSessionsMap, getWorkshopBySlug } from '@/lib/cms'
 import { formatSessionDate, formatSessionTimeRange } from '@/lib/date'
 import { IMAGE_ASSETS, resolveMedia, WORKSHOP_FALLBACK_ASSETS } from '@/lib/media'
 import { MAX_BOTTLE_DISCOUNT_PER_BOOKING } from '@/lib/pricing'
 
-export const revalidate = 120
+export const revalidate = 180
+
+export async function generateStaticParams() {
+  const workshops = await getActiveWorkshops()
+  return workshops.map((w) => ({ slug: w.slug }))
+}
 
 export async function generateMetadata({
   params,
@@ -53,16 +53,17 @@ export default async function WorkshopDetailPage({
 }: {
   params: Promise<{ slug: string }>
 }) {
-  const { slug } = await params
-  const workshop = await getWorkshopBySlug(slug)
+  const [{ slug }, allWorkshops, allSessionsMap] = await Promise.all([
+    params,
+    getActiveWorkshops(),
+    getAllUpcomingSessionsMap(),
+  ])
+  const workshop = allWorkshops.find((w) => w.slug === slug) ?? null
   if (!workshop) notFound()
 
-  const [sessions, allWorkshops] = await Promise.all([
-    getUpcomingSessionsByWorkshop(workshop.id),
-    getActiveWorkshops(),
-  ])
+  const sessions = allSessionsMap[workshop.id] ?? []
   const otherWorkshops = allWorkshops.filter((w) => w.id !== workshop.id)
-  const otherSessionsMap = await getSessionsMap(otherWorkshops.map((w) => w.id))
+  const otherSessionsMap = allSessionsMap
 
   const fallbackId = WORKSHOP_FALLBACK_ASSETS[workshop.tier] ?? 'workshop-card-flower'
   const mainMedia = resolveMedia(workshop.featuredImage, fallbackId, 'card')

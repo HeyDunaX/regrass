@@ -2,8 +2,18 @@ import type { GlobalConfig } from 'payload'
 
 import { anyone, isContentTeam, isSuperAdmin } from '@/access/roles'
 import { linkFields } from '@/collections/Pages'
+import { CMS_CACHE_TAGS, safeRevalidateTag } from '@/lib/cache'
 
 const contentUpdate = ({ req }: { req: { user?: unknown } }) => isContentTeam(req.user as never)
+
+const revalidateGlobalTag = (tag: string) => ({
+  afterChange: [
+    ({ doc }: { doc: unknown }) => {
+      safeRevalidateTag(tag)
+      return doc
+    },
+  ],
+})
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
@@ -13,6 +23,7 @@ export const SiteSettings: GlobalConfig = {
     read: anyone,
     update: ({ req }) => isSuperAdmin(req.user) || isContentTeam(req.user),
   },
+  hooks: revalidateGlobalTag(CMS_CACHE_TAGS.layout),
   fields: [
     {
       name: 'siteName',
@@ -94,6 +105,7 @@ export const Header: GlobalConfig = {
   label: 'Header / Điều hướng',
   admin: { group: 'Cấu hình' },
   access: { read: anyone, update: contentUpdate },
+  hooks: revalidateGlobalTag(CMS_CACHE_TAGS.layout),
   fields: [
     { name: 'navItems', label: 'Menu', type: 'array', maxRows: 8, fields: linkFields },
     {
@@ -129,6 +141,7 @@ export const Homepage: GlobalConfig = {
   label: 'Trang chủ',
   admin: { group: 'Cấu hình' },
   access: { read: anyone, update: contentUpdate },
+  hooks: revalidateGlobalTag(CMS_CACHE_TAGS.homepage),
   fields: [
     {
       name: 'hero',

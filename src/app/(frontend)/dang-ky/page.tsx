@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { BookingForm } from '@/components/booking/BookingForm'
 import { Container, Eyebrow, Section } from '@/components/layout/primitives'
-import { getActiveWorkshops, getSessionsMap } from '@/lib/cms'
+import { getActiveWorkshops, getAllUpcomingSessionsMap } from '@/lib/cms'
 import { IMAGE_ASSETS } from '@/lib/media'
 
 export const dynamic = 'force-dynamic'
@@ -24,9 +24,11 @@ export default async function BookingPage({
 }: {
   searchParams: Promise<{ goi?: string; buoi?: string; soNguoi?: string; soChai?: string }>
 }) {
-  const params = await searchParams
-  const workshops = await getActiveWorkshops()
-  const sessionsMap = await getSessionsMap(workshops.map((w) => w.id))
+  const [params, workshops, sessionsMap] = await Promise.all([
+    searchParams,
+    getActiveWorkshops(),
+    getAllUpcomingSessionsMap(),
+  ])
 
   const initialSessionId = params.buoi ? Number(params.buoi) : undefined
   const initialParticipants = params.soNguoi ? Number(params.soNguoi) : undefined

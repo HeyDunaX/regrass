@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { IMAGE_ASSETS } from '@/lib/media'
 import { getLayoutData } from '@/lib/payload'
 
-export const revalidate = 300
+export const revalidate = 600
 
 export const metadata: Metadata = {
   title: 'Liên hệ RE:GLASS',

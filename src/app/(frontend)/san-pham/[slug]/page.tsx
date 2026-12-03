@@ -9,10 +9,15 @@ import { RichText } from '@/components/editorial/RichText'
 import { Container, Eyebrow, Price, Section } from '@/components/layout/primitives'
 import { PRODUCT_CATEGORY_LABEL } from '@/components/products/ProductCatalogClient'
 import { Button } from '@/components/ui/button'
-import { getProductBySlug } from '@/lib/cms'
+import { getActiveProducts, getProductBySlug } from '@/lib/cms'
 import { IMAGE_ASSETS, PRODUCT_CATEGORY_FALLBACK_ASSETS, resolveMedia } from '@/lib/media'
 
-export const revalidate = 120
+export const revalidate = 180
+
+export async function generateStaticParams() {
+  const products = await getActiveProducts()
+  return products.map((p) => ({ slug: p.slug }))
+}
 
 export async function generateMetadata({
   params,

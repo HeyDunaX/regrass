@@ -3,7 +3,10 @@ import { ValidationError } from 'payload'
 
 import { managersOnly, operationsOnly, superAdminOnly } from '@/access/roles'
 import { auditHooks } from '@/hooks/audit'
+import { CMS_CACHE_TAGS, safeRevalidateTag } from '@/lib/cache'
 import { MAX_BOTTLE_DISCOUNT_PER_BOOKING } from '@/lib/pricing'
+
+const discountAudit = auditHooks('discount-rules')
 
 /**
  * Versioned discount table. The active rules (isActive && effectiveFrom <= now)
@@ -39,7 +42,19 @@ export const DiscountRules: CollectionConfig = {
         return data
       },
     ],
-    ...auditHooks('discount-rules'),
+    afterChange: [
+      ...discountAudit.afterChange,
+      ({ doc }) => {
+        safeRevalidateTag(CMS_CACHE_TAGS.discountRules)
+        return doc
+      },
+    ],
+    afterDelete: [
+      ...discountAudit.afterDelete,
+      () => {
+        safeRevalidateTag(CMS_CACHE_TAGS.discountRules)
+      },
+    ],
   },
   fields: [
     { name: 'label', type: 'text', admin: { hidden: true } },
