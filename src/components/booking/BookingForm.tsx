@@ -11,8 +11,8 @@ import {
   Tag,
 } from 'lucide-react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import React, { useCallback, useMemo, useRef, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { Price } from '@/components/layout/primitives'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -64,21 +64,23 @@ function isValidVietnamesePhone(raw: string): boolean {
 
 export const BOOKING_STORAGE_KEY = 'reglass:lastBooking'
 
-export function BookingForm({
-  workshops,
-  initialSessionsMap,
-  initialWorkshopSlug,
-  initialSessionId,
-  initialParticipants,
-  declaredBottlesHint,
-}: {
+type BookingFormProps = {
   workshops: BookingWorkshopOption[]
   initialSessionsMap: Record<number, SessionAvailability[]>
   initialWorkshopSlug?: string
   initialSessionId?: number
   initialParticipants?: number
   declaredBottlesHint?: number
-}) {
+}
+
+function BookingFormInner({
+  workshops,
+  initialSessionsMap,
+  initialWorkshopSlug,
+  initialSessionId,
+  initialParticipants,
+  declaredBottlesHint,
+}: BookingFormProps) {
   const router = useRouter()
 
   const defaultWorkshop =
@@ -165,6 +167,32 @@ export function BookingForm({
     },
     [],
   )
+
+  // Silent background refresh on mount so Edge-cached ISR page always displays live seat availability.
+  useEffect(() => {
+    if (!defaultWorkshop?.id) return
+    const controller = new AbortController()
+    fetch(`/api/public/workshops/${defaultWorkshop.id}/sessions`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? (res.json() as Promise<{ data?: SessionAvailability[] }>) : null))
+      .then((json) => {
+        if (!json?.data) return
+        const list = json.data
+        setSessions(list)
+        setSelectedSessionId((prev) => {
+          const target = initialSessionId ?? prev
+          if (target && list.some((s) => s.id === target && s.isBookable)) return target
+          return list.find((s) => s.isBookable)?.id ?? null
+        })
+      })
+      .catch(() => {
+        // Ignore abort or transient offline errors; initial ISR snapshot stays usable.
+      })
+    return () => controller.abort()
+  }, [defaultWorkshop?.id, initialSessionId])
 
   const handleWorkshopChange = (newId: number) => {
     setSelectedWorkshopId(newId)
@@ -945,5 +973,39 @@ export function BookingForm({
         </div>
       </aside>
     </div>
+  )
+}
+
+function parsePositiveInt(raw: string | null): number | undefined {
+  if (!raw) return undefined
+  const n = Number(raw)
+  return Number.isSafeInteger(n) && n > 0 ? n : undefined
+}
+
+function BookingFormWithParams(props: BookingFormProps) {
+  const searchParams = useSearchParams()
+  const goi = searchParams.get('goi') ?? props.initialWorkshopSlug
+  const buoi = parsePositiveInt(searchParams.get('buoi')) ?? props.initialSessionId
+  const soNguoi = parsePositiveInt(searchParams.get('soNguoi')) ?? props.initialParticipants
+  const soChai = parsePositiveInt(searchParams.get('soChai')) ?? props.declaredBottlesHint
+  const paramKey = `${goi ?? ''}|${buoi ?? ''}|${soNguoi ?? ''}|${soChai ?? ''}`
+
+  return (
+    <BookingFormInner
+      {...props}
+      key={paramKey}
+      initialWorkshopSlug={goi}
+      initialSessionId={buoi}
+      initialParticipants={soNguoi}
+      declaredBottlesHint={soChai}
+    />
+  )
+}
+
+export function BookingForm(props: BookingFormProps) {
+  return (
+    <Suspense fallback={<BookingFormInner {...props} />}>
+      <BookingFormWithParams {...props} />
+    </Suspense>
   )
 }

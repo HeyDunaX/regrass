@@ -5,7 +5,12 @@ import { Container, Eyebrow, Section } from '@/components/layout/primitives'
 import { getActiveWorkshops, getAllUpcomingSessionsMap } from '@/lib/cms'
 import { IMAGE_ASSETS } from '@/lib/media'
 
-export const dynamic = 'force-dynamic'
+/**
+ * Edge-cached shell (ISR 60s) so `/dang-ky` opens in ~75ms with zero serverless cold start.
+ * BookingForm silently refreshes live seat availability from `/api/public/workshops/:id/sessions`
+ * on mount, and POST `/api/public/bookings` enforces atomic capacity on the server.
+ */
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Đăng ký workshop',
@@ -19,20 +24,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function BookingPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ goi?: string; buoi?: string; soNguoi?: string; soChai?: string }>
-}) {
-  const [params, workshops, sessionsMap] = await Promise.all([
-    searchParams,
+export default async function BookingPage() {
+  const [workshops, sessionsMap] = await Promise.all([
     getActiveWorkshops(),
     getAllUpcomingSessionsMap(),
   ])
-
-  const initialSessionId = params.buoi ? Number(params.buoi) : undefined
-  const initialParticipants = params.soNguoi ? Number(params.soNguoi) : undefined
-  const declaredBottlesHint = params.soChai ? Number(params.soChai) : undefined
 
   return (
     <Section tone="cream" className="pt-10 pb-20">
@@ -57,16 +53,6 @@ export default async function BookingPage({
               summary: w.summary,
             }))}
             initialSessionsMap={sessionsMap}
-            initialWorkshopSlug={params.goi}
-            initialSessionId={Number.isSafeInteger(initialSessionId) ? initialSessionId : undefined}
-            initialParticipants={
-              Number.isSafeInteger(initialParticipants) ? initialParticipants : undefined
-            }
-            declaredBottlesHint={
-              Number.isSafeInteger(declaredBottlesHint) && (declaredBottlesHint ?? 0) > 0
-                ? declaredBottlesHint
-                : undefined
-            }
           />
         </div>
       </Container>

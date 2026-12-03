@@ -54,7 +54,7 @@ export function Reveal({
       ref={ref}
       style={delay > 0 ? { transitionDelay: `${Math.round(delay * 1000)}ms` } : undefined}
       className={[
-        'transition-[opacity,transform] duration-400 ease-out will-change-[opacity,transform]',
+        'transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform]',
         visible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-90',
         className ?? '',
       ]

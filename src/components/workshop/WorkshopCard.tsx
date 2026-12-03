@@ -26,10 +26,10 @@ export function WorkshopCard({
   return (
     <article
       className={[
-        'group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border transition-colors',
+        'group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_18px_36px_-20px_rgba(32,61,43,0.28)]',
         tone === 'on-olive'
-          ? 'border-brand-forest/20 bg-brand-cream'
-          : 'border-brand-ink/15 bg-card',
+          ? 'border-brand-forest/20 bg-brand-cream hover:border-brand-forest/40'
+          : 'border-brand-ink/15 bg-card hover:border-brand-forest/35',
         isFeatured ? 'ring-1 ring-brand-forest/40' : '',
       ].join(' ')}
     >

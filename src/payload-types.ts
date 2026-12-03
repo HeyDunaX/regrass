@@ -286,7 +286,7 @@ export interface WorkshopSession {
   bookedSeats?: number | null;
   status: 'draft' | 'open' | 'closed' | 'cancelled' | 'completed';
   /**
-   * Chưa có địa chỉ thật được xác nhận. Để trống để hiển thị “Đang cập nhật”.
+   * Địa điểm tổ chức buổi workshop (mặc định là xưởng RE:GLASS). Để trống nếu chưa cố định.
    */
   location?: string | null;
   note?: string | null;
@@ -1243,7 +1243,7 @@ export interface SiteSetting {
     defaultOgImage?: (number | null) | Media;
   };
   /**
-   * Chưa có thông tin thật được xác nhận. Để trống — giao diện hiển thị “Đang cập nhật”.
+   * Thông tin liên hệ chính thức hiển thị ở Footer và trang Liên hệ khi bật “Đã xác minh với chủ dự án”. Trường để trống hiển thị “Đang cập nhật”.
    */
   contact?: {
     email?: string | null;

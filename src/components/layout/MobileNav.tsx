@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
+import { BrandLogo } from '@/components/layout/BrandLogo'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -39,8 +40,8 @@ export function MobileNav({ nav, cta }: { nav: NavLink[]; cta: NavLink }) {
       </SheetTrigger>
       <SheetContent side="right" className="flex w-[min(22rem,100vw)] flex-col bg-brand-cream p-0">
         <SheetHeader className="border-b border-brand-ink/15 px-6 py-5 text-left">
-          <SheetTitle className="text-xl font-black tracking-tight text-brand-forest">
-            RE<span className="text-brand-amber">:</span>GLASS
+          <SheetTitle className="text-xl">
+            <BrandLogo surface="light" />
           </SheetTitle>
           <SheetDescription className="text-xs text-muted-foreground">
             Tái chế thủy tinh – Kiến tạo giá trị xanh

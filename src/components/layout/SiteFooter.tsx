@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 
+import { BrandLogo } from '@/components/layout/BrandLogo'
 import type { NavLink } from '@/lib/payload'
 
 type Settings = {
@@ -30,8 +31,8 @@ export function SiteFooter({ nav, settings }: { nav: NavLink[]; settings: Settin
         {/* Top brand statement band */}
         <div className="flex flex-col justify-between gap-8 border-b border-brand-cream/15 pb-12 lg:flex-row lg:items-end">
           <div className="max-w-xl">
-            <p className="text-3xl font-black tracking-tight text-brand-cream sm:text-4xl">
-              RE<span className="text-brand-amber">:</span>GLASS
+            <p className="text-3xl sm:text-4xl">
+              <BrandLogo surface="dark" />
             </p>
             <p className="mt-3 text-lg font-medium text-brand-cream/95">
               {settings?.tagline ?? 'Tái chế thủy tinh – Kiến tạo giá trị xanh'}

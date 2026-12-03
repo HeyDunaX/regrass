@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import type { NavLink } from '@/lib/payload'
 
+import { BrandLogo } from './BrandLogo'
 import { MobileNav } from './MobileNav'
 import { NavLinks } from './NavLinks'
 
@@ -40,18 +41,14 @@ export function SiteHeader({ nav, cta }: { nav: NavLink[]; cta: NavLink }) {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-brand-ink/15 bg-brand-cream/95 backdrop-blur-sm supports-[backdrop-filter]:bg-brand-cream/90">
+      <header className="sticky top-0 z-40 border-b border-brand-ink/12 bg-brand-cream/95 shadow-[0_6px_24px_-18px_rgba(32,61,43,0.22)] backdrop-blur-md transition-shadow duration-300 supports-[backdrop-filter]:bg-brand-cream/88">
         <div className="container-wide flex h-[var(--header-height)] items-center justify-between gap-2 xl:gap-4">
           <Link
             href="/"
-            className="inline-flex min-h-11 shrink-0 items-center gap-0.5 text-xl font-black tracking-tight text-brand-forest no-underline xl:text-2xl"
+            className="inline-flex min-h-11 shrink-0 items-center text-xl no-underline xl:text-2xl"
             aria-label="RE:GLASS — Trang chủ"
           >
-            <span>RE</span>
-            <span className="text-brand-amber" aria-hidden="true">
-              :
-            </span>
-            <span>GLASS</span>
+            <BrandLogo surface="light" />
           </Link>
 
           <nav aria-label="Điều hướng chính" className="hidden min-w-0 lg:block">

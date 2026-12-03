@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import React from 'react'
 
+import { BackToTop } from '@/components/layout/BackToTop'
 import { SkipLink } from '@/components/layout/primitives'
+import { RouteProgressBar } from '@/components/layout/RouteProgressBar'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { beVietnamPro, playfairDisplay } from '@/lib/fonts'
@@ -48,14 +50,20 @@ export const revalidate = 300
 export default async function FrontendLayout({ children }: { children: React.ReactNode }) {
   const { nav, cta, settings } = await getLayoutData()
   return (
-    <html lang="vi" className={`${beVietnamPro.variable} ${playfairDisplay.variable}`}>
+    <html
+      lang="vi"
+      data-scroll-behavior="smooth"
+      className={`${beVietnamPro.variable} ${playfairDisplay.variable}`}
+    >
       <body className="flex min-h-dvh flex-col">
+        <RouteProgressBar />
         <SkipLink />
         <SiteHeader nav={nav} cta={cta} />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <SiteFooter nav={nav} settings={settings as never} />
+        <BackToTop />
       </body>
     </html>
   )
