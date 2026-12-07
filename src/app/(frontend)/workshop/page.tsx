@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Workshop RE:GLASS — Trang trí chai thủy tinh & cắm hoa',
     description:
-      'Ba gói trải nghiệm sáng tạo từ 79.000đ/người. Có ưu đãi đến 30.000đ khi mang chai thủy tinh cũ.',
+      'Ba gói trải nghiệm sáng tạo từ 79.000đ/người. Có ưu đãi đến 25.000đ khi mang chai thủy tinh cũ.',
     images: [{ url: IMAGE_ASSETS['og-default'].src, width: 1200, height: 630 }],
   },
 }
@@ -106,7 +106,7 @@ export default async function WorkshopListPage() {
             </h2>
             <p className="mt-3 text-base text-brand-ink/90">
               Giá được đồng bộ trực tiếp từ hệ thống quản trị RE:GLASS. Bạn có thể mang thêm chai
-              thủy tinh sạch để nhận ưu đãi tối đa 30.000đ trên mỗi lượt đăng ký.
+              thủy tinh sạch để nhận ưu đãi tối đa 25.000đ trên mỗi lượt đăng ký.
             </p>
           </div>
 
@@ -339,7 +339,7 @@ export default async function WorkshopListPage() {
         eyebrow="Tiết kiệm hơn khi sống xanh"
         heading="Có chai thủy tinh sạch ở nhà?"
         accentPhrase="Đổi lấy ưu đãi ngay."
-        description="Kiểm tra nhanh mức giảm dự kiến từ 5.000đ đến 30.000đ trước khi hoàn tất đăng ký workshop."
+        description="Kiểm tra nhanh mức giảm dự kiến từ 5.000đ đến 25.000đ trước khi hoàn tất đăng ký workshop."
         primaryCta={{ label: 'Tính ưu đãi đổi chai', href: '/doi-chai#may-tinh' }}
         secondaryCta={{ label: 'Đăng ký workshop', href: '/dang-ky' }}
       />

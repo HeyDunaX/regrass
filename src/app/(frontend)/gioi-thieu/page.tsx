@@ -53,7 +53,7 @@ const PILLARS = [
 const PRINCIPLES = [
   'Không phóng đại con số tác động môi trường khi chưa có dữ liệu đo lường thực tế.',
   'Đặt an toàn lên hàng đầu: chỉ tiếp nhận chai thủy tinh nguyên vẹn, không nứt vỡ, được nhân viên kiểm tra trực tiếp.',
-  'Minh bạch về giá dự kiến, mức ưu đãi tối đa 30.000đ/đơn và phân biệt rõ ảnh minh họa ý tưởng với ảnh hoạt động thực tế.',
+  'Minh bạch về giá dự kiến, mức ưu đãi tối đa 25.000đ/đơn và phân biệt rõ ảnh minh họa ý tưởng với ảnh hoạt động thực tế.',
 ]
 
 export default async function AboutPage() {

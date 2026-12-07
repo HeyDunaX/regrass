@@ -33,10 +33,10 @@ export const revalidate = 600
 export const metadata: Metadata = {
   title: 'Đổi chai nhận ưu đãi',
   description:
-    'Mang chai thủy tinh sạch, nguyên vẹn đến RE:GLASS để nhận ưu đãi workshop đến 30.000đ. Xem tiêu chuẩn chai, quy trình 5 bước, bảng giảm giá và máy tính ước tính.',
+    'Mang chai thủy tinh sạch, nguyên vẹn đến RE:GLASS để nhận ưu đãi workshop đến 25.000đ. Xem tiêu chuẩn chai, quy trình 5 bước, bảng giảm giá và máy tính ước tính.',
   alternates: { canonical: '/doi-chai' },
   openGraph: {
-    title: 'Đổi chai cũ – Nhận ưu đãi mới đến 30.000đ | RE:GLASS',
+    title: 'Đổi chai cũ – Nhận ưu đãi mới đến 25.000đ | RE:GLASS',
     description:
       'Đừng vội bỏ đi chai thủy tinh cũ. Kiểm tra tiêu chuẩn chai, tính mức ưu đãi tạm tính và đăng ký workshop tại RE:GLASS.',
     images: [{ url: IMAGE_ASSETS['og-default'].src, width: 1200, height: 630 }],
@@ -111,7 +111,7 @@ const DOI_CHAI_FAQS: readonly FaqItem[] = [
   {
     question: 'Mang 6 chai hoặc nhiều hơn được giảm bao nhiêu?',
     answer:
-      'Mức giảm tối đa là 30.000đ cho một lượt đăng ký (áp dụng từ 5 chai hợp lệ trở lên, không phải 30.000đ mỗi chai).',
+      'Mức giảm tối đa là 25.000đ cho một lượt đăng ký (áp dụng từ 5 chai hợp lệ trở lên, không phải 25.000đ mỗi chai).',
   },
   {
     question: 'Chai bị nứt hoặc mẻ nhẹ có được nhận không?',
@@ -189,7 +189,7 @@ export default async function DoiChaiPage() {
               </h1>
               <p className="mt-5 max-w-prose text-lead text-brand-cream/90">
                 Đừng vội bỏ đi những chiếc chai thủy tinh cũ. Mang chai đến RE:GLASS, nhận ưu đãi
-                đến 30.000đ và tự tay biến chúng thành bình hoa mang dấu ấn của bạn.
+                đến 25.000đ và tự tay biến chúng thành bình hoa mang dấu ấn của bạn.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -398,8 +398,8 @@ export default async function DoiChaiPage() {
             </h2>
             <p className="mt-3 text-base text-brand-cream/85">
               Từ 5 chai hợp lệ trở lên đều giảm tối đa{' '}
-              <strong className="text-brand-olive">30.000đ trên một lượt đăng ký</strong> (không
-              phải 30.000đ/chai). Bảng bên dưới minh họa giá dự kiến cho 1 người.
+              <strong className="text-brand-olive">25.000đ trên một lượt đăng ký</strong> (không
+              phải 25.000đ/chai). Bảng bên dưới minh họa giá dự kiến cho 1 người.
             </p>
           </div>
 

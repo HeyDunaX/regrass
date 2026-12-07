@@ -22,12 +22,12 @@ export const revalidate = 300
 export const metadata: Metadata = {
   title: 'RE:GLASS — Chai cũ nở hoa, sáng tạo điều mới',
   description:
-    'RE:GLASS là không gian workshop trang trí chai thủy tinh tái sử dụng và cắm hoa thủ công. Mang chai cũ đến đổi ưu đãi đến 30.000đ và tự tay tạo bình hoa của riêng bạn.',
+    'RE:GLASS là không gian workshop trang trí chai thủy tinh tái sử dụng và cắm hoa thủ công. Mang chai cũ đến đổi ưu đãi đến 25.000đ và tự tay tạo bình hoa của riêng bạn.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'RE:GLASS — Chai cũ nở hoa, sáng tạo điều mới',
     description:
-      'Workshop trang trí chai thủy tinh tái sử dụng, cắm hoa theo mùa và chương trình đổi chai nhận ưu đãi đến 30.000đ.',
+      'Workshop trang trí chai thủy tinh tái sử dụng, cắm hoa theo mùa và chương trình đổi chai nhận ưu đãi đến 25.000đ.',
     images: [{ url: IMAGE_ASSETS['og-default'].src, width: 1200, height: 630 }],
   },
 }
@@ -81,23 +81,27 @@ const PROCESS_STEPS = [
 
 const PRODUCT_PREVIEW_CONCEPTS = [
   {
-    title: 'Bình thủy tinh tái chế dáng nhỏ',
-    note: 'Tông xanh lá xô thơm & kem, cắm một cành hoa',
+    title: 'Bình hoa vẽ tay thủ công (không kèm hoa)',
+    slug: 'binh-hoa-ve-tay-thu-cong',
+    category: 'Bình hoa tái chế',
+    price: 69_000,
+    note: 'Bình hoa từ chai thủy tinh tái sử dụng được vẽ tay thủ công với tông màu lì dịu mắt.',
     assetId: 'products-vase-s' as const,
   },
   {
-    title: 'Bình thủy tinh hổ phách tối giản',
-    note: 'Giữ nguyên sắc kính hổ phách tự nhiên kèm viền kem',
-    assetId: 'products-vase-amber' as const,
-  },
-  {
-    title: 'Bình sơn lì họa tiết lá thủ công',
-    note: 'Sơn khoáng xanh olive vẽ tay cùng hoa cúc theo mùa',
+    title: 'Bình hoa tái chế kèm hoa khô nghệ thuật',
+    slug: 'binh-hoa-tai-che-kem-hoa-kho',
+    category: 'Bình kèm hoa',
+    price: 109_000,
+    note: 'Bình hoa tái chế phối sẵn hoa khô nghệ thuật bền màu, sẵn sàng trưng bày ngay.',
     assetId: 'products-vase-olive' as const,
   },
   {
-    title: 'Set quà tặng giấy kraft',
-    note: 'Bộ đôi bình nhỏ kèm bó hoa khô buộc dây linen',
+    title: 'Set quà bình hoa tái chế & đèn LED (hộp mica)',
+    slug: 'set-qua-binh-hoa-tai-che-den-led',
+    category: 'Set quà tặng',
+    price: 149_000,
+    note: 'Bình hoa tái chế thủ công kết hợp đèn LED ấm áp, đóng gói sang trọng trong hộp mica.',
     assetId: 'products-gift-set' as const,
   },
 ]
@@ -111,7 +115,7 @@ const HOME_FAQS: readonly FaqItem[] = [
   {
     question: 'Chương trình đổi chai được giảm tối đa bao nhiêu?',
     answer:
-      'Mức giảm dự kiến từ 5.000đ (1 chai) đến tối đa 30.000đ cho từ 5 chai hợp lệ trở lên, áp dụng một lần trên tổng đơn đăng ký. Số chai hợp lệ và mã ưu đãi chính thức luôn do nhân viên kiểm tra và cấp trực tiếp.',
+      'Mức giảm dự kiến từ 5.000đ (1 chai) đến tối đa 25.000đ cho từ 5 chai hợp lệ trở lên, áp dụng một lần trên tổng đơn đăng ký. Số chai hợp lệ và mã ưu đãi chính thức luôn do nhân viên kiểm tra và cấp trực tiếp.',
   },
   {
     question: 'Tôi chưa từng vẽ hay cắm hoa bao giờ có làm được không?',
@@ -216,7 +220,7 @@ export default async function HomePage() {
               </h1>
               <p className="mt-6 max-w-prose text-lead text-brand-cream/90">
                 {homepage?.hero?.lead ||
-                  'RE:GLASS là workshop thủ công biến chai thủy tinh đã qua sử dụng thành bình hoa nghệ thuật. Mang chai cũ đến đổi ưu đãi đến 30.000đ và tự tay tạo tác phẩm mang dấu ấn của riêng bạn.'}
+                  'RE:GLASS là workshop thủ công biến chai thủy tinh đã qua sử dụng thành bình hoa nghệ thuật. Mang chai cũ đến đổi ưu đãi đến 25.000đ và tự tay tạo tác phẩm mang dấu ấn của riêng bạn.'}
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -246,7 +250,7 @@ export default async function HomePage() {
                   <dt className="text-xs font-semibold tracking-wide text-brand-olive uppercase">
                     Đổi chai cũ
                   </dt>
-                  <dd className="mt-1 font-semibold text-brand-cream">Giảm đến 30.000đ / đơn</dd>
+                  <dd className="mt-1 font-semibold text-brand-cream">Giảm đến 25.000đ / đơn</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold tracking-wide text-brand-olive uppercase">
@@ -428,7 +432,7 @@ export default async function HomePage() {
               </div>
 
               <p className="mt-4 text-xs leading-relaxed text-brand-cream/75">
-                Từ 5 chai trở lên đều giảm tối đa 30.000đ trên một lượt đăng ký (không nhân theo số
+                Từ 5 chai trở lên đều giảm tối đa 25.000đ trên một lượt đăng ký (không nhân theo số
                 chai và không đổi lấy tiền mặt). Ưu đãi chỉ được xác nhận sau khi nhân viên kiểm tra
                 chai thực tế.
               </p>
@@ -471,9 +475,8 @@ export default async function HomePage() {
                 Sản phẩm làm sẵn
               </h2>
               <p className="mt-3 max-w-prose text-base text-brand-ink/85">
-                {products.length > 0
-                  ? 'Những mẫu bình hoa thủ công hoàn thiện từ chai thủy tinh tái sử dụng, được tuyển chọn và sơn tay tỉ mỉ.'
-                  : 'Bên cạnh workshop tự tay sáng tạo, RE:GLASS phát triển các dòng bình hoa làm sẵn và set quà tặng từ chai thủy tinh tái sử dụng.'}
+                Bán lẻ tại Studio &amp; Online — những mẫu bình hoa vẽ tay, bình kèm hoa khô nghệ
+                thuật và set quà tặng từ chai thủy tinh tái sử dụng.
               </p>
             </div>
             <Link
@@ -486,66 +489,87 @@ export default async function HomePage() {
           </div>
 
           {products.length > 0 ? (
-            <div className="mt-10 grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
-              {products.slice(0, 4).map((product) => {
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+              {products.slice(0, 6).map((product) => {
                 const fallbackId =
                   PRODUCT_CATEGORY_FALLBACK_ASSETS[product.category] ?? 'products-vase-s'
                 const media = resolveMedia(product.featuredImage, fallbackId, 'card')
                 return (
-                  <article key={product.id} className="group flex flex-col">
+                  <article
+                    key={product.id}
+                    className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-brand-ink/15 bg-card transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-brand-forest/35 hover:shadow-[0_18px_36px_-20px_rgba(32,61,43,0.28)]"
+                  >
                     <Link href={`/san-pham/${product.slug}`} className="block">
                       <EditorialImage
                         media={media}
                         aspect="4/5"
                         hoverZoom
-                        sizes="(min-width: 1024px) 24vw, (min-width: 480px) 46vw, 92vw"
+                        sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 92vw"
+                        className="rounded-none [&>div]:rounded-none"
                       />
                     </Link>
-                    <p className="mt-3 text-xs font-semibold text-muted-foreground">
-                      {CATEGORY_LABELS[product.category] ?? product.category}
-                    </p>
-                    <h3 className="mt-1 text-base font-bold text-brand-forest">
-                      <Link
-                        href={`/san-pham/${product.slug}`}
-                        className="text-brand-forest no-underline hover:underline"
-                      >
-                        {product.name}
-                      </Link>
-                    </h3>
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="text-base font-extrabold text-brand-forest">
-                        <Price amount={product.price} />
-                      </span>
-                      <span className="text-xs font-medium text-muted-foreground">
-                        {product.inventory > 0 ? `Còn ${product.inventory}` : 'Liên hệ đặt làm'}
-                      </span>
+                    <div className="flex flex-1 flex-col p-5">
+                      <p className="text-xs font-semibold text-muted-foreground">
+                        {CATEGORY_LABELS[product.category] ?? product.category}
+                      </p>
+                      <h3 className="mt-1.5 text-lg font-bold text-brand-forest">
+                        <Link
+                          href={`/san-pham/${product.slug}`}
+                          className="text-brand-forest no-underline hover:underline"
+                        >
+                          {product.name}
+                        </Link>
+                      </h3>
+                      {product.summary ? (
+                        <p className="mt-2 text-sm leading-relaxed text-brand-ink/80">
+                          {product.summary}
+                        </p>
+                      ) : null}
+                      <div className="mt-auto flex items-baseline justify-between gap-2 border-t border-brand-ink/12 pt-4">
+                        <span className="text-xl font-black text-brand-forest">
+                          <Price amount={product.price} />
+                        </span>
+                        <span className="text-xs font-semibold text-muted-foreground">
+                          {product.inventory > 0 ? 'Studio & Online' : 'Liên hệ đặt làm'}
+                        </span>
+                      </div>
                     </div>
                   </article>
                 )
               })}
             </div>
           ) : (
-            <>
-              <div className="mt-10 grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
-                {PRODUCT_PREVIEW_CONCEPTS.map((concept) => (
-                  <article key={concept.assetId} className="flex flex-col">
-                    <EditorialImage
-                      media={resolveMedia(null, concept.assetId)}
-                      aspect="4/5"
-                      sizes="(min-width: 1024px) 24vw, (min-width: 480px) 46vw, 92vw"
-                    />
-                    <h3 className="mt-3.5 text-base font-bold text-brand-forest">
-                      {concept.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-brand-ink/80">{concept.note}</p>
-                  </article>
-                ))}
-              </div>
-              <p className="mt-6 rounded-md border border-brand-ink/15 bg-card px-4 py-3 text-sm text-brand-ink/85">
-                Danh mục sản phẩm làm sẵn chính thức và mức giá bán lẻ đang được hoàn thiện. Hình
-                ảnh phía trên là mẫu minh họa ý tưởng của RE:GLASS.
-              </p>
-            </>
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+              {PRODUCT_PREVIEW_CONCEPTS.map((concept) => (
+                <article
+                  key={concept.assetId}
+                  className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-brand-ink/15 bg-card transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-brand-forest/35 hover:shadow-[0_18px_36px_-20px_rgba(32,61,43,0.28)]"
+                >
+                  <EditorialImage
+                    media={resolveMedia(null, concept.assetId)}
+                    aspect="4/5"
+                    hoverZoom
+                    sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 92vw"
+                    className="rounded-none [&>div]:rounded-none"
+                  />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-xs font-semibold text-muted-foreground">
+                      {concept.category}
+                    </p>
+                    <h3 className="mt-1.5 text-lg font-bold text-brand-forest">{concept.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-brand-ink/80">{concept.note}</p>
+                    <div className="mt-auto flex items-baseline justify-between gap-2 border-t border-brand-ink/12 pt-4">
+                      <span className="text-xl font-black text-brand-forest">
+                        <Price amount={concept.price} />
+                      </span>
+                      <span className="text-xs font-semibold text-muted-foreground">
+                        Studio &amp; Online
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           )}
         </Container>
       </Section>

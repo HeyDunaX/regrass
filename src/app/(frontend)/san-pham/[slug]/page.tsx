@@ -95,7 +95,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   ].join(' ')}
                 >
                   {product.inventory > 0
-                    ? `Sẵn có (${product.inventory} sản phẩm)`
+                    ? 'Có sẵn — Bán lẻ tại Studio & Online'
                     : 'Tạm hết — nhận liên hệ đặt làm'}
                 </span>
               </div>

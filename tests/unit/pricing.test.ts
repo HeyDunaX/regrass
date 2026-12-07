@@ -19,7 +19,7 @@ describe('getBottleDiscount — all six discount levels', () => {
     [2, 10_000],
     [3, 15_000],
     [4, 20_000],
-    [5, 30_000],
+    [5, 25_000],
   ])('%i accepted bottles → %i VND', (bottles, expected) => {
     expect(getBottleDiscount(bottles)).toBe(expected)
   })
@@ -28,8 +28,8 @@ describe('getBottleDiscount — all six discount levels', () => {
     expect(getBottleDiscount(0)).toBe(0)
   })
 
-  it.each([6, 10, 50, 1000])('5 or more (%i) bottles → flat 30.000đ, not per bottle', (n) => {
-    expect(getBottleDiscount(n)).toBe(30_000)
+  it.each([6, 10, 50, 1000])('5 or more (%i) bottles → flat 25.000đ, not per bottle', (n) => {
+    expect(getBottleDiscount(n)).toBe(25_000)
   })
 
   it.each([-1, -5, 1.5, Number.NaN, Number.POSITIVE_INFINITY, 1001])(
@@ -72,10 +72,10 @@ describe('calculateQuote — acceptance table from REGLASS_Doi_Chai_Uu_Dai.md §
     ['Flower, 1 người, 1 chai', flower, 1, 1, 114_000],
     ['Flower, 1 người, 3 chai', flower, 1, 3, 104_000],
     ['Flower, 1 người, 4 chai', flower, 1, 4, 99_000],
-    ['Flower, 1 người, 5 chai', flower, 1, 5, 89_000],
-    ['Flower, 1 người, 10 chai', flower, 1, 10, 89_000],
-    ['Basic, 1 người, 5 chai', basic, 1, 5, 49_000],
-    ['Premium, 1 người, 5 chai', premium, 1, 5, 129_000],
+    ['Flower, 1 người, 5 chai', flower, 1, 5, 94_000],
+    ['Flower, 1 người, 10 chai', flower, 1, 10, 94_000],
+    ['Basic, 1 người, 5 chai', basic, 1, 5, 54_000],
+    ['Premium, 1 người, 5 chai', premium, 1, 5, 134_000],
     ['Flower, 2 người, 3 chai (giảm một lần / đơn)', flower, 2, 3, 223_000],
   ])('%s → %i', (_label, unitPrice, participants, bottles, total) => {
     const q = calculateQuote({
@@ -88,14 +88,14 @@ describe('calculateQuote — acceptance table from REGLASS_Doi_Chai_Uu_Dai.md §
   })
 
   it('discount never makes the total negative', () => {
-    const q = calculateQuote({ unitPrice: 10_000, participants: 1, discountAmount: 30_000 })
+    const q = calculateQuote({ unitPrice: 10_000, participants: 1, discountAmount: 25_000 })
     expect(q.total).toBe(0)
     expect(q.discountAmount).toBe(10_000)
   })
 
   it('caps any externally supplied discount at the policy maximum', () => {
     const q = calculateQuote({ unitPrice: 159_000, participants: 3, discountAmount: 100_000 })
-    expect(q.discountAmount).toBe(30_000)
+    expect(q.discountAmount).toBe(25_000)
   })
 
   it.each([0, -1, 1.5, 21])('rejects invalid participants %s', (p) => {
@@ -144,7 +144,7 @@ describe('client price manipulation', () => {
     for (const extra of [
       { total: 1 },
       { unitPrice: 1 },
-      { discountAmount: 30_000 },
+      { discountAmount: 25_000 },
       { acceptedBottles: 5 },
     ]) {
       expect(createBookingSchema.safeParse({ ...base, ...extra }).success).toBe(false)

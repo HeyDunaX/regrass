@@ -81,7 +81,7 @@ test.describe('protected data is not exposed to anonymous visitors', () => {
 
   test('collection create endpoints are closed', async ({ request }) => {
     const res = await request.post('/api/vouchers', {
-      data: { code: 'RG-HACKD-HACKD', discountAmount: 30000 },
+      data: { code: 'RG-HACKD-HACKD', discountAmount: 25000 },
     })
     expect([401, 403]).toContain(res.status())
   })

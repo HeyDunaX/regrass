@@ -155,7 +155,7 @@ export default async function WorkshopDetailPage({
                     người, từ 5 chai hợp lệ)
                   </p>
                   <p className="mt-1 leading-relaxed text-brand-ink/85">
-                    Giảm tối đa 30.000đ trên một lượt đăng ký sau khi nhân viên kiểm tra chai thực
+                    Giảm tối đa 25.000đ trên một lượt đăng ký sau khi nhân viên kiểm tra chai thực
                     tế.{' '}
                     <Link
                       href={`/doi-chai?goi=${workshop.slug}#may-tinh`}

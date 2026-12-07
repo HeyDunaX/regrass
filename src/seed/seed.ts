@@ -1,6 +1,12 @@
 import type { Payload } from 'payload'
 
-import { seedDiscountRules, seedHeaderNav, seedVerifiedContact, seedWorkshops } from './data'
+import {
+  seedDiscountRules,
+  seedHeaderNav,
+  seedProducts,
+  seedVerifiedContact,
+  seedWorkshops,
+} from './data'
 
 /**
  * Idempotent seed. Safe to run repeatedly: upserts by natural keys
@@ -53,6 +59,25 @@ export async function seed(payload: Payload, log: (msg: string) => void = consol
     } else {
       await payload.create({ collection: 'discount-rules', data: r, context: { skipAudit: true } })
       log(`discount rule v${r.version} min=${r.minBottles}: created`)
+    }
+  }
+
+  for (const p of seedProducts) {
+    const existing = await payload.find({
+      collection: 'products',
+      where: { slug: { equals: p.slug } },
+      limit: 1,
+      depth: 0,
+    })
+    if (existing.docs[0]) {
+      log(`product ${p.slug}: exists (id ${existing.docs[0].id}) — left unchanged`)
+    } else {
+      const doc = await payload.create({
+        collection: 'products',
+        data: p,
+        context: { skipAudit: true },
+      })
+      log(`product ${p.slug}: created (id ${doc.id})`)
     }
   }
 

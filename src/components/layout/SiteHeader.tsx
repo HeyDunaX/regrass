@@ -32,7 +32,7 @@ export function SiteHeader({ nav, cta }: { nav: NavLink[]; cta: NavLink }) {
               className="hidden size-1.5 rounded-full bg-brand-amber sm:inline-block"
               aria-hidden="true"
             />
-            <span>Đổi chai thủy tinh cũ — nhận ưu đãi đến 30.000đ cho workshop</span>
+            <span>Đổi chai thủy tinh cũ — nhận ưu đãi đến 25.000đ cho workshop</span>
             <span className="inline-flex items-center gap-1 font-bold underline underline-offset-4">
               Xem chi tiết
               <ArrowRight className="size-3.5" aria-hidden="true" />

@@ -125,7 +125,7 @@ export const getActiveProducts = cache(async (category?: string): Promise<Produc
           where: category
             ? { and: [{ isActive: { equals: true } }, { category: { equals: category } }] }
             : { isActive: { equals: true } },
-          sort: '-updatedAt',
+          sort: 'price',
           depth: 1,
           limit: 50,
           overrideAccess: false,

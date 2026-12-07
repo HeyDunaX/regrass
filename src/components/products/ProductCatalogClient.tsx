@@ -169,26 +169,26 @@ export function ProductCatalogClient({ products }: { products: CatalogProductIte
           </Button>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-6 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 [&>*]:min-w-0">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
           {filtered.map((product) => (
             <article
               key={product.id}
-              className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-brand-ink/15 bg-card"
+              className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-brand-ink/15 bg-card transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-brand-forest/35 hover:shadow-[0_18px_36px_-20px_rgba(32,61,43,0.28)]"
             >
               <Link href={`/san-pham/${product.slug}`} className="block">
                 <EditorialImage
                   media={product.media}
                   aspect="4/5"
                   hoverZoom
-                  sizes="(min-width: 1024px) 24vw, (min-width: 768px) 31vw, (min-width: 480px) 46vw, 92vw"
+                  sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 92vw"
                   className="rounded-none [&>div]:rounded-none"
                 />
               </Link>
-              <div className="flex flex-1 flex-col p-4">
+              <div className="flex flex-1 flex-col p-5">
                 <p className="text-xs font-semibold text-muted-foreground">
                   {PRODUCT_CATEGORY_LABEL[product.category]}
                 </p>
-                <h2 className="mt-1 text-base font-bold text-brand-forest">
+                <h2 className="mt-1.5 text-lg font-bold text-brand-forest">
                   <Link
                     href={`/san-pham/${product.slug}`}
                     className="text-brand-forest no-underline hover:underline"
@@ -197,21 +197,21 @@ export function ProductCatalogClient({ products }: { products: CatalogProductIte
                   </Link>
                 </h2>
                 {product.summary ? (
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-brand-ink/80">
+                  <p className="mt-2 text-sm leading-relaxed text-brand-ink/80">
                     {product.summary}
                   </p>
                 ) : null}
-                <div className="mt-auto flex items-baseline justify-between gap-2 border-t border-brand-ink/10 pt-3">
-                  <span className="text-lg font-black text-brand-forest">
+                <div className="mt-auto flex items-baseline justify-between gap-2 border-t border-brand-ink/10 pt-4">
+                  <span className="text-xl font-black text-brand-forest">
                     <Price amount={product.price} />
                   </span>
-                  <span className="text-xs font-medium text-muted-foreground">
-                    {product.inventory > 0 ? `Còn ${product.inventory}` : 'Liên hệ đặt làm'}
+                  <span className="text-xs font-semibold text-muted-foreground">
+                    {product.inventory > 0 ? 'Studio & Online' : 'Liên hệ đặt làm'}
                   </span>
                 </div>
                 <Link
                   href={`/san-pham/${product.slug}`}
-                  className="mt-3 inline-flex min-h-11 items-center justify-between rounded-md border border-brand-forest/25 px-3 text-xs font-bold text-brand-forest no-underline transition-colors hover:bg-brand-forest hover:text-brand-cream"
+                  className="mt-4 inline-flex min-h-11 items-center justify-between rounded-md border border-brand-forest/25 px-3.5 text-xs font-bold text-brand-forest no-underline transition-colors hover:bg-brand-forest hover:text-brand-cream"
                 >
                   <span>Xem chi tiết</span>
                   <ArrowRight className="size-3.5" aria-hidden="true" />

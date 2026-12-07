@@ -432,7 +432,7 @@ export interface Media {
   };
 }
 /**
- * Giảm tối đa 30.000đ / lượt đăng ký (giới hạn cứng trong mã nguồn).
+ * Giảm tối đa 25.000đ / lượt đăng ký (giới hạn cứng trong mã nguồn).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "discount-rules".

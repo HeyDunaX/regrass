@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 import { CtaBanner } from '@/components/editorial/CtaBanner'
 import { EditorialImage } from '@/components/editorial/EditorialImage'
-import { Container, Eyebrow, Section } from '@/components/layout/primitives'
+import { Container, Eyebrow, Price, Section } from '@/components/layout/primitives'
 import {
   ProductCatalogClient,
   type CatalogProductItem,
@@ -29,31 +29,27 @@ export const metadata: Metadata = {
 
 const CONCEPT_SHOWCASE = [
   {
-    title: 'Bình hoa dáng nhỏ sơn lì',
+    title: 'Bình hoa vẽ tay thủ công (không kèm hoa)',
     category: 'Bình hoa từ chai tái chế',
+    price: 69_000,
     description:
-      'Chai thủy tinh trong tái sử dụng sơn nhúng đáy màu kem và xanh rêu dịu, phù hợp cắm một cành cúc trắng trên bàn học.',
+      'Bình hoa từ chai thủy tinh tái sử dụng được vẽ tay thủ công với tông màu lì dịu mắt (không kèm hoa).',
     assetId: 'products-vase-s' as const,
   },
   {
-    title: 'Bình thủy tinh hổ phách tối giản',
-    category: 'Bình hoa từ chai tái chế',
-    description:
-      'Giữ nguyên sắc kính hổ phách nguyên bản của chai tái chế, nhấn viền sơn kem và dây đay tự nhiên, đẹp nhất khi cắm cỏ lau khô.',
-    assetId: 'products-vase-amber' as const,
-  },
-  {
-    title: 'Bình sơn khoáng họa tiết lá',
+    title: 'Bình hoa tái chế kèm hoa khô nghệ thuật',
     category: 'Bình kèm hoa',
+    price: 109_000,
     description:
-      'Bề mặt sơn khoáng xanh olive lì vẽ tay từng nét lá rừng sâu, kết hợp cùng hoa cúc họa mi và lá khuynh diệp theo mùa.',
+      'Bình hoa làm từ chai thủy tinh tái chế phối sẵn hoa khô nghệ thuật bền màu, sẵn sàng trưng bày tại bàn học hoặc góc làm việc.',
     assetId: 'products-vase-olive' as const,
   },
   {
-    title: 'Set quà tặng giấy kraft thủ công',
+    title: 'Set quà bình hoa tái chế & đèn LED (hộp mica)',
     category: 'Set quà tặng',
+    price: 149_000,
     description:
-      'Cặp bình nhỏ xanh rừng và thủy tinh hổ phách đặt trong hộp giấy kraft có nơ linen cùng bó hoa khô nhỏ.',
+      'Set quà tặng hoàn chỉnh gồm bình hoa tái chế thủ công kết hợp đèn LED ấm áp, đóng gói tinh tế trong hộp mica.',
     assetId: 'products-gift-set' as const,
   },
 ]
@@ -116,21 +112,33 @@ export default async function ProductsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-8 xs:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0">
+              <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
                 {CONCEPT_SHOWCASE.map((item) => (
-                  <article key={item.assetId} className="flex flex-col">
+                  <article
+                    key={item.assetId}
+                    className="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-brand-ink/15 bg-card"
+                  >
                     <EditorialImage
                       media={resolveMedia(null, item.assetId)}
                       aspect="4/5"
-                      sizes="(min-width: 1024px) 24vw, (min-width: 480px) 46vw, 92vw"
+                      sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 92vw"
+                      className="rounded-none [&>div]:rounded-none"
                     />
-                    <p className="mt-3 text-xs font-semibold text-muted-foreground">
-                      {item.category} · Minh họa ý tưởng
-                    </p>
-                    <h2 className="mt-1 text-lg font-bold text-brand-forest">{item.title}</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-brand-ink/80">
-                      {item.description}
-                    </p>
+                    <div className="flex flex-1 flex-col p-5">
+                      <p className="text-xs font-semibold text-muted-foreground">{item.category}</p>
+                      <h2 className="mt-1.5 text-lg font-bold text-brand-forest">{item.title}</h2>
+                      <p className="mt-2 text-sm leading-relaxed text-brand-ink/80">
+                        {item.description}
+                      </p>
+                      <div className="mt-auto flex items-baseline justify-between gap-2 border-t border-brand-ink/12 pt-4">
+                        <span className="text-xl font-black text-brand-forest">
+                          <Price amount={item.price} />
+                        </span>
+                        <span className="text-xs font-semibold text-muted-foreground">
+                          Studio &amp; Online
+                        </span>
+                      </div>
+                    </div>
                   </article>
                 ))}
               </div>

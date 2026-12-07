@@ -51,12 +51,45 @@ export const seedWorkshops = [
     sortOrder: 3,
     summary: 'Vật liệu trang trí cao cấp, hoa tươi hoặc khô, hộp quà thành phẩm.',
     includedMaterials: [
-      'Chai thiết kế riêng / vật liệu trang trí cao cấp',
+      'Chai thủy tinh / vật liệu trang trí cao cấp',
       'Hoa tươi hoặc hoa khô',
       'Phụ kiện cao cấp và tùy chọn sáng tạo bổ sung',
       'Hộp đóng gói quà tặng',
       'Hướng dẫn',
     ],
+  },
+]
+
+export const seedProducts = [
+  {
+    name: 'Bình hoa vẽ tay thủ công (không kèm hoa)',
+    slug: 'binh-hoa-ve-tay-thu-cong',
+    category: 'vase' as const,
+    price: 69_000,
+    inventory: 10,
+    isActive: true,
+    summary:
+      'Bình hoa từ chai thủy tinh tái sử dụng được vẽ tay thủ công với tông màu lì dịu mắt (không kèm hoa).',
+  },
+  {
+    name: 'Bình hoa tái chế kèm hoa khô nghệ thuật',
+    slug: 'binh-hoa-tai-che-kem-hoa-kho',
+    category: 'vase-with-flowers' as const,
+    price: 109_000,
+    inventory: 10,
+    isActive: true,
+    summary:
+      'Bình hoa làm từ chai thủy tinh tái chế phối sẵn hoa khô nghệ thuật bền màu, sẵn sàng trưng bày tại bàn học hoặc góc làm việc.',
+  },
+  {
+    name: 'Set quà bình hoa tái chế & đèn LED (hộp mica)',
+    slug: 'set-qua-binh-hoa-tai-che-den-led',
+    category: 'gift-set' as const,
+    price: 149_000,
+    inventory: 10,
+    isActive: true,
+    summary:
+      'Set quà tặng hoàn chỉnh gồm bình hoa tái chế thủ công kết hợp đèn LED ấm áp, đóng gói tinh tế trong hộp mica.',
   },
 ]
 

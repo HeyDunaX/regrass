@@ -37,8 +37,8 @@ describe('bottle verification & voucher issuance', () => {
   it.each([
     [1, 5_000],
     [4, 20_000],
-    [5, 30_000],
-    [12, 30_000],
+    [5, 25_000],
+    [12, 25_000],
   ])('%i accepted bottles → voucher of %i VND (max enforced)', async (accepted, amount) => {
     const { exchange } = await createVerifiedExchange(payload, staff, accepted)
     const v = await issueVoucherForExchange(await reqAs(payload, staff), exchange.id)
@@ -160,7 +160,7 @@ describe('bottle verification & voucher issuance', () => {
         collection: 'vouchers',
         data: {
           code: 'RG-FAKE1-FAKE1',
-          discountAmount: 30_000,
+          discountAmount: 25_000,
           status: 'active',
           usageLimit: 1,
           redemptionCount: 0,

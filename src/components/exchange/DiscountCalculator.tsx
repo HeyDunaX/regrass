@@ -245,7 +245,7 @@ function DiscountCalculatorInner({
                 }
               />
               <p id="calc-bottles-help" className="text-xs text-muted-foreground">
-                Từ 5 chai hợp lệ trở lên đều giảm tối đa 30.000đ / đơn.
+                Từ 5 chai hợp lệ trở lên đều giảm tối đa 25.000đ / đơn.
               </p>
               {validation.errors.bottles ? (
                 <p

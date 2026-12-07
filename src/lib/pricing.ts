@@ -24,7 +24,7 @@ export const DEFAULT_WORKSHOP_PRICES: Record<WorkshopTier, number> = {
  * Hard ceiling on the bottle discount per booking under the current proposed policy.
  * Enforced in code even if a Discount Rule in the CMS is misconfigured.
  */
-export const MAX_BOTTLE_DISCOUNT_PER_BOOKING = 30_000
+export const MAX_BOTTLE_DISCOUNT_PER_BOOKING = 25_000
 
 /** Upper bound for any quantity input, to reject absurd values early. */
 export const MAX_QUANTITY_INPUT = 1_000
@@ -45,7 +45,7 @@ export const DEFAULT_DISCOUNT_RULES: readonly DiscountRule[] = [
   { minBottles: 2, maxBottles: 2, discountAmount: 10_000, version: 1 },
   { minBottles: 3, maxBottles: 3, discountAmount: 15_000, version: 1 },
   { minBottles: 4, maxBottles: 4, discountAmount: 20_000, version: 1 },
-  { minBottles: 5, maxBottles: null, discountAmount: 30_000, version: 1 },
+  { minBottles: 5, maxBottles: null, discountAmount: 25_000, version: 1 },
 ]
 
 export class PricingError extends Error {

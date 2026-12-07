@@ -156,17 +156,17 @@ test('doi-chai calculator satisfies all §8 acceptance criteria and passes non-P
   await bottlesInput.fill('4')
   await expect(totalEl).toContainText('99.000đ')
   await bottlesInput.fill('5')
-  await expect(totalEl).toContainText('89.000đ')
+  await expect(totalEl).toContainText('94.000đ')
   await bottlesInput.fill('10')
-  await expect(totalEl).toContainText('89.000đ')
+  await expect(totalEl).toContainText('94.000đ')
 
-  // Basic, 1 person, 5 bottles -> 49.000đ
+  // Basic, 1 person, 5 bottles -> 54.000đ
   await page.getByTestId('calc-pkg-basic').click()
-  await expect(totalEl).toContainText('49.000đ')
+  await expect(totalEl).toContainText('54.000đ')
 
-  // Premium, 1 person, 5 bottles -> 129.000đ
+  // Premium, 1 person, 5 bottles -> 134.000đ
   await page.getByTestId('calc-pkg-premium').click()
-  await expect(totalEl).toContainText('129.000đ')
+  await expect(totalEl).toContainText('134.000đ')
 
   // Flower, 2 people, 3 bottles -> 223.000đ (238.000đ - 15.000đ, once per booking)
   await page.getByTestId('calc-pkg-flower').click()
@@ -186,7 +186,7 @@ test('doi-chai calculator satisfies all §8 acceptance criteria and passes non-P
   // Selecting "Không mang chai" after entering 5 bottles resets discount to 0đ
   await peopleInput.fill('1')
   await bottlesInput.fill('5')
-  await expect(totalEl).toContainText('89.000đ')
+  await expect(totalEl).toContainText('94.000đ')
   await page.getByLabel('Không mang chai').check()
   await expect(discountEl).toContainText('0đ')
   await expect(totalEl).toContainText('119.000đ')
