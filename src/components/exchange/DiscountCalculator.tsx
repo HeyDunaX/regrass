@@ -44,9 +44,6 @@ function DiscountCalculatorInner({
   const [peopleRaw, setPeopleRaw] = useState<string>('1')
   const [bringsBottles, setBringsBottles] = useState<boolean>(true)
   const [bottlesRaw, setBottlesRaw] = useState<string>('0')
-  const [method, setMethod] = useState<'exchange-for-discount' | 'bring-own-bottle'>(
-    'exchange-for-discount',
-  )
 
   const selectedWorkshop = workshops.find((w) => w.slug === selectedSlug) ?? workshops[0]
 
@@ -259,22 +256,10 @@ function DiscountCalculatorInner({
               ) : null}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="calc-method">Hình thức tham gia (tùy chọn)</Label>
-              <select
-                id="calc-method"
-                value={method}
-                onChange={(e) =>
-                  setMethod(e.target.value as 'exchange-for-discount' | 'bring-own-bottle')
-                }
-                className="h-11 w-full rounded-md border border-input bg-card px-3 text-base text-brand-ink focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
-              >
-                <option value="exchange-for-discount">
-                  Đổi chai lấy ưu đãi, dùng chai tại xưởng
-                </option>
-                <option value="bring-own-bottle">Dùng chính chai của bạn để sáng tạo</option>
-              </select>
-            </div>
+            <p className="rounded-md bg-brand-olive/30 px-4 py-3 text-xs leading-relaxed text-brand-forest">
+              Mang chai thủy tinh sạch, nguyên vẹn đến RE:GLASS để đổi lấy ưu đãi và sử dụng chai đã
+              xử lý sẵn tại xưởng.
+            </p>
           </div>
         ) : (
           <p className="rounded-md bg-brand-olive/30 px-4 py-3 text-sm text-brand-forest">

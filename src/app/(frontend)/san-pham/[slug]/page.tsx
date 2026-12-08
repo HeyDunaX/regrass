@@ -95,7 +95,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   ].join(' ')}
                 >
                   {product.inventory > 0
-                    ? 'Có sẵn — Bán lẻ tại Studio & Online'
+                    ? 'Có sẵn — Bán trực tiếp tại Studio'
                     : 'Tạm hết — nhận liên hệ đặt làm'}
                 </span>
               </div>
@@ -134,9 +134,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               <div className="mt-6 flex items-start gap-3 rounded-md bg-brand-olive/45 p-4 text-sm text-brand-ink">
                 <Info className="mt-0.5 size-5 shrink-0 text-brand-forest" aria-hidden="true" />
                 <p className="leading-relaxed">
-                  <strong>Hướng dẫn đặt mua:</strong> Website hiện chưa hỗ trợ thanh toán trực tuyến
-                  tự động. Bạn vui lòng liên hệ RE:GLASS để xác nhận tình trạng sản phẩm và phương
-                  thức nhận hàng, hoặc đăng ký workshop để tự tay sáng tạo mẫu bình của riêng mình.
+                  <strong>Lưu ý mua hàng:</strong> Sản phẩm làm sẵn hiện chỉ bán lẻ trực tiếp tại
+                  Studio RE:GLASS (không bán online). Bạn có thể ghé xưởng tại 80 Đường Nguyễn Gia
+                  Trí để chọn mẫu trực tiếp, hoặc đăng ký workshop để tự tay sáng tạo bình hoa
+                  riêng.
                 </p>
               </div>
 

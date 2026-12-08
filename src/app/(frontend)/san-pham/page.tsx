@@ -91,8 +91,8 @@ export default async function ProductsPage() {
             <div className="mt-10">
               <ProductCatalogClient products={items} />
               <p className="mt-8 rounded-md border border-brand-ink/15 bg-card px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-                Lưu ý: Hiện website chưa tích hợp thanh toán trực tuyến tự động. Vui lòng xem chi
-                tiết từng sản phẩm và liên hệ trực tiếp với RE:GLASS để xác nhận đặt mua.
+                Lưu ý: Sản phẩm làm sẵn hiện chỉ bán lẻ trực tiếp tại Studio RE:GLASS (không bán
+                online). Bạn có thể ghé xưởng xem mẫu trực tiếp hoặc liên hệ trước để được tư vấn.
               </p>
             </div>
           ) : (
@@ -135,7 +135,7 @@ export default async function ProductsPage() {
                           <Price amount={item.price} />
                         </span>
                         <span className="text-xs font-semibold text-muted-foreground">
-                          Studio &amp; Online
+                          Bán tại Studio
                         </span>
                       </div>
                     </div>

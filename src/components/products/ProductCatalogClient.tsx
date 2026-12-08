@@ -206,7 +206,7 @@ export function ProductCatalogClient({ products }: { products: CatalogProductIte
                     <Price amount={product.price} />
                   </span>
                   <span className="text-xs font-semibold text-muted-foreground">
-                    {product.inventory > 0 ? 'Studio & Online' : 'Liên hệ đặt làm'}
+                    {product.inventory > 0 ? 'Bán tại Studio' : 'Liên hệ đặt làm'}
                   </span>
                 </div>
                 <Link

@@ -127,11 +127,6 @@ const HOME_FAQS: readonly FaqItem[] = [
     answer:
       'Gói Basic (79.000đ) tập trung trang trí chai với sơn màu và phụ kiện cơ bản (chưa bao gồm hoa). Gói Flower (119.000đ — gói đề xuất) bổ sung hoa tươi/hoa theo mùa và hướng dẫn cắm hoa. Gói Premium (159.000đ) có vật liệu cao cấp, hoa tươi hoặc hoa khô và hộp quà thành phẩm.',
   },
-  {
-    question: 'Tôi có thể dùng chính chiếc chai mình mang đến để làm bình hoa không?',
-    answer:
-      'Có. Nếu chai nguyên vẹn, sạch sẽ và có kích thước, hình dáng phù hợp sau khi nhân viên kiểm tra, bạn có thể giữ lại chính chiếc chai mang kỷ niệm của mình để trang trí và cắm hoa.',
-  },
 ]
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -395,8 +390,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-4 max-w-prose text-base leading-relaxed text-brand-cream/90">
                 Mang những chiếc chai thủy tinh sạch, nguyên vẹn đến RE:GLASS. Bạn có thể đổi chai
-                để nhận ưu đãi và dùng chai tại xưởng, hoặc giữ lại chính chiếc chai mang kỷ niệm
-                của mình để sáng tạo.
+                để nhận ưu đãi và dùng chai tại xưởng.
               </p>
 
               {/* Compact transparent discount ladder */}
@@ -475,8 +469,8 @@ export default async function HomePage() {
                 Sản phẩm làm sẵn
               </h2>
               <p className="mt-3 max-w-prose text-base text-brand-ink/85">
-                Bán lẻ tại Studio &amp; Online — những mẫu bình hoa vẽ tay, bình kèm hoa khô nghệ
-                thuật và set quà tặng từ chai thủy tinh tái sử dụng.
+                Bán lẻ trực tiếp tại Studio — những mẫu bình hoa vẽ tay, bình kèm hoa khô nghệ thuật
+                và set quà tặng từ chai thủy tinh tái sử dụng.
               </p>
             </div>
             <Link
@@ -530,7 +524,7 @@ export default async function HomePage() {
                           <Price amount={product.price} />
                         </span>
                         <span className="text-xs font-semibold text-muted-foreground">
-                          {product.inventory > 0 ? 'Studio & Online' : 'Liên hệ đặt làm'}
+                          {product.inventory > 0 ? 'Bán tại Studio' : 'Liên hệ đặt làm'}
                         </span>
                       </div>
                     </div>
@@ -563,7 +557,7 @@ export default async function HomePage() {
                         <Price amount={concept.price} />
                       </span>
                       <span className="text-xs font-semibold text-muted-foreground">
-                        Studio &amp; Online
+                        Bán tại Studio
                       </span>
                     </div>
                   </div>

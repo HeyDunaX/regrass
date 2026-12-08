@@ -71,7 +71,7 @@ const EXCHANGE_STEPS = [
   {
     num: '05',
     title: 'Trải nghiệm và mang thành phẩm về',
-    body: 'Chọn chai (hoặc dùng chính chai đạt chuẩn của bạn), trang trí, cắm hoa theo gói và gói giấy kraft mang tác phẩm về nhà.',
+    body: 'Chọn chai đã làm sạch tại xưởng, trang trí, cắm hoa theo gói và gói giấy kraft mang tác phẩm về nhà.',
     assetId: 'doi-chai-step-5-take-home' as const,
   },
 ]
@@ -102,11 +102,6 @@ const DOI_CHAI_FAQS: readonly FaqItem[] = [
     question: 'Không có chai thì tham gia workshop được không?',
     answer:
       'Có. Bạn chỉ cần thanh toán theo giá gốc của gói và sử dụng chai thủy tinh do RE:GLASS chuẩn bị sẵn.',
-  },
-  {
-    question: 'Có thể dùng chính chai của mình để trang trí không?',
-    answer:
-      'Có, nếu nhân viên kiểm tra và xác nhận chai của bạn nguyên vẹn, sạch sẽ và phù hợp để trang trí/cắm hoa (tùy gói).',
   },
   {
     question: 'Mang 6 chai hoặc nhiều hơn được giảm bao nhiêu?',
@@ -270,14 +265,15 @@ export default async function DoiChaiPage() {
                   </span>
                   <span className="eyebrow text-muted-foreground">Hình thức 02</span>
                 </div>
-                <h3 className="mt-5 text-h3 text-brand-forest">Mang chai của bạn đến sáng tạo</h3>
+                <h3 className="mt-5 text-h3 text-brand-forest">Tham gia trực tiếp tại xưởng</h3>
                 <p className="mt-3 text-base leading-relaxed text-brand-ink/85">
-                  Giữ lại câu chuyện của chiếc chai yêu thích. Nếu chai đạt yêu cầu an toàn sau khi
-                  kiểm tra, bạn có thể dùng chính chai đó để trang trí và cắm hoa (tùy gói).
+                  Chưa có sẵn chai cũ ở nhà? Bạn vẫn có thể tham gia workshop như bình thường —
+                  RE:GLASS chuẩn bị đầy đủ chai thủy tinh tái sử dụng đã xử lý sạch, dụng cụ và vật
+                  liệu theo gói bạn chọn.
                 </p>
               </div>
               <p className="mt-6 border-t border-brand-ink/12 pt-4 text-xs font-semibold text-brand-forest">
-                Phù hợp khi bạn có chiếc chai mang kỷ niệm riêng muốn tự tay làm mới.
+                Phù hợp khi bạn muốn đến trải nghiệm nhanh gọn mà không cần chuẩn bị chai trước.
               </p>
             </article>
           </div>
